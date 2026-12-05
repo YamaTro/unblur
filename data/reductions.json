@@ -1,0 +1,1490 @@
+{
+  "meta": {
+    "description": "High-frequency English connected-speech reductions, coalescences, and weak forms for Unblur",
+    "count": 247
+  },
+  "entries": [
+    {
+      "pattern": "at the end of",
+      "spoken": "at-the-end-əv",
+      "kind": "reduction",
+      "note": "Function words compress into a fast beat before 'end'."
+    },
+    {
+      "pattern": "what a lot of",
+      "spoken": "wadda-lotta",
+      "kind": "reduction",
+      "note": "'t' flaps twice and 'a/of' shrink to schwa: 'what a lot of' sounds like 'wadda-lotta'."
+    },
+    {
+      "pattern": "you don't have to",
+      "spoken": "y'don-hafta",
+      "kind": "reduction",
+      "note": "'you' weakens, 't' drops in 'don't', and 'have to' fuses into 'hafta'."
+    },
+    {
+      "pattern": "a bit of",
+      "spoken": "ə-bidda",
+      "kind": "reduction",
+      "note": "'t' flaps between vowels and 'of' drops to 'uh'."
+    },
+    {
+      "pattern": "a bunch of",
+      "spoken": "ə-buncha",
+      "kind": "reduction",
+      "note": "'of' loses its 'f' after 'bunch', sounding like 'buncha'."
+    },
+    {
+      "pattern": "a couple of",
+      "spoken": "ə-cupla",
+      "kind": "reduction",
+      "note": "'couple of' blends into 'cupla' before a noun."
+    },
+    {
+      "pattern": "a little bit",
+      "spoken": "ə-liddle-bit",
+      "kind": "reduction",
+      "note": "'t' flaps in 'little' and 'a' shrinks to a quick schwa."
+    },
+    {
+      "pattern": "a lot of",
+      "spoken": "ə-lotta",
+      "kind": "reduction",
+      "note": "'a' and 'of' both weaken to schwa while 't' flaps: 'uh-lotta'."
+    },
+    {
+      "pattern": "a number of",
+      "spoken": "ə-number-əv",
+      "kind": "reduction",
+      "note": "'a' and 'of' stay brief and unstressed around 'number'."
+    },
+    {
+      "pattern": "a piece of",
+      "spoken": "ə-peesa",
+      "kind": "reduction",
+      "note": "'of' reduces to 'uh' right after 'piece'."
+    },
+    {
+      "pattern": "a type of",
+      "spoken": "ə-typa",
+      "kind": "reduction",
+      "note": "'of' reduces to a weak schwa attached to 'type'."
+    },
+    {
+      "pattern": "all of it",
+      "spoken": "all-əv-it",
+      "kind": "reduction",
+      "note": "'of' reduces to 'uv' and links smoothly across both words: 'all-uv-it'."
+    },
+    {
+      "pattern": "all of the",
+      "spoken": "all-əv-ðə",
+      "kind": "reduction",
+      "note": "'of' reduces to 'uv' or 'uh' and chains smoothly into 'the'."
+    },
+    {
+      "pattern": "are going to",
+      "spoken": "er-gonna",
+      "kind": "reduction",
+      "note": "'are' reduces to 'er' before 'gonna'."
+    },
+    {
+      "pattern": "as well as",
+      "spoken": "əz-well-əz",
+      "kind": "reduction",
+      "note": "Both 'as' words shrink to 'uz' and link around 'well'."
+    },
+    {
+      "pattern": "could not have",
+      "spoken": "couldn-əv",
+      "kind": "reduction",
+      "note": "'not' contracts and 'have' weakens to 'uv' or 'uh'."
+    },
+    {
+      "pattern": "didn't have to",
+      "spoken": "didn-hafta",
+      "kind": "reduction",
+      "note": "Final 't' elides before 'h', flowing directly into 'hafta'."
+    },
+    {
+      "pattern": "doesn't have to",
+      "spoken": "doesn-hafta",
+      "kind": "reduction",
+      "note": "Final 't' elides before 'h', flowing directly into 'hafta'."
+    },
+    {
+      "pattern": "don't have to",
+      "spoken": "don-hafta",
+      "kind": "reduction",
+      "note": "The 't' in 'don't' drops before 'h', and 'have to' becomes 'hafta'."
+    },
+    {
+      "pattern": "going to be",
+      "spoken": "gonna-bi",
+      "kind": "reduction",
+      "note": "'going to be' runs together as a single rhythmic unit."
+    },
+    {
+      "pattern": "have got to",
+      "spoken": "gotta",
+      "kind": "reduction",
+      "note": "'have' often weakens or drops, leaving 'gotta'."
+    },
+    {
+      "pattern": "have to be",
+      "spoken": "hafta-bi",
+      "kind": "reduction",
+      "note": "'have to' turns into 'hafta' and 'be' stays short and unstressed."
+    },
+    {
+      "pattern": "i don't know",
+      "spoken": "i-dunno",
+      "kind": "reduction",
+      "note": "'don't know' collapses into 'dunno' in everyday speech."
+    },
+    {
+      "pattern": "in front of",
+      "spoken": "in-frunna",
+      "kind": "reduction",
+      "note": "'t' elides after 'n' and 'of' weakens to 'uh'."
+    },
+    {
+      "pattern": "in order to",
+      "spoken": "in-order-tə",
+      "kind": "reduction",
+      "note": "'in order to' compresses into a quick connecting bridge."
+    },
+    {
+      "pattern": "is going to",
+      "spoken": "iz-gonna",
+      "kind": "reduction",
+      "note": "'is' weakens and links straight into 'gonna'."
+    },
+    {
+      "pattern": "most of the",
+      "spoken": "mos-təv-ðə",
+      "kind": "reduction",
+      "note": "'most' links its 't' into weak 'uv-the'."
+    },
+    {
+      "pattern": "need to be",
+      "spoken": "needa-bi",
+      "kind": "reduction",
+      "note": "'need to' softens to 'needa' before unstressed 'be'."
+    },
+    {
+      "pattern": "need you to",
+      "spoken": "nee-ja-tə",
+      "kind": "coalescence",
+      "note": "'d+y' blends into 'j' and 'to' reduces to 'tuh'."
+    },
+    {
+      "pattern": "not at all",
+      "spoken": "nod-ə-tall",
+      "kind": "reduction",
+      "note": "Both 't's link across vowels: 'nod-uh-tall'."
+    },
+    {
+      "pattern": "not going to",
+      "spoken": "not gonna",
+      "kind": "reduction",
+      "note": "'not' holds its 't' unreleased while 'going to' shrinks to 'gonna'."
+    },
+    {
+      "pattern": "on top of",
+      "spoken": "on-toppa",
+      "kind": "reduction",
+      "note": "'of' weakens to 'uh' directly onto 'top'."
+    },
+    {
+      "pattern": "one of the",
+      "spoken": "wun-əv-ðə",
+      "kind": "reduction",
+      "note": "In fast speech 'one of the' sounds like 'wun-uh-the'."
+    },
+    {
+      "pattern": "part of the",
+      "spoken": "par-dəv-ðə",
+      "kind": "reduction",
+      "note": "'t' flaps into weak 'of', then glides into 'the'."
+    },
+    {
+      "pattern": "period of time",
+      "spoken": "period-ə-time",
+      "kind": "reduction",
+      "note": "'of' shrinks to a single quick 'uh' between 'period' and 'time'."
+    },
+    {
+      "pattern": "should not have",
+      "spoken": "shouldn-əv",
+      "kind": "reduction",
+      "note": "'not' contracts and 'have' weakens to 'uv' or 'uh'."
+    },
+    {
+      "pattern": "some of the",
+      "spoken": "sum-əv-ðə",
+      "kind": "reduction",
+      "note": "'of the' compresses into two ultra-short weak syllables."
+    },
+    {
+      "pattern": "supposed to be",
+      "spoken": "supposta-bi",
+      "kind": "reduction",
+      "note": "'supposed to' fuses into 'supposta' before weak 'be'."
+    },
+    {
+      "pattern": "there is a",
+      "spoken": "ther-zə",
+      "kind": "reduction",
+      "note": "'there is a' compresses into 'therza'."
+    },
+    {
+      "pattern": "trying to get",
+      "spoken": "tryna-get",
+      "kind": "reduction",
+      "note": "'trying to' condenses rapidly before the main verb."
+    },
+    {
+      "pattern": "used to be",
+      "spoken": "yoosta-bi",
+      "kind": "reduction",
+      "note": "'used to' blends into 'yoosta' before weak 'be'."
+    },
+    {
+      "pattern": "want to be",
+      "spoken": "wanna-bi",
+      "kind": "reduction",
+      "note": "'want to' merges into 'wanna' right into weak 'be'."
+    },
+    {
+      "pattern": "want you to",
+      "spoken": "wan-cha-tə",
+      "kind": "coalescence",
+      "note": "'t+y' blends into 'ch' and 'to' reduces to 'tuh'."
+    },
+    {
+      "pattern": "was going to",
+      "spoken": "wəz-gonna",
+      "kind": "reduction",
+      "note": "'was' drops to weak 'wuz' before 'gonna'."
+    },
+    {
+      "pattern": "we are on",
+      "spoken": "we-er-on",
+      "kind": "reduction",
+      "note": "'are' weakens to 'er' and links smoothly into 'on'."
+    },
+    {
+      "pattern": "were going to",
+      "spoken": "wer-gonna",
+      "kind": "reduction",
+      "note": "'were' weakens to 'wer' before 'gonna'."
+    },
+    {
+      "pattern": "what are you",
+      "spoken": "whatcha",
+      "kind": "coalescence",
+      "note": "'what are you' collapses into 'whatcha' or 'wadder-ya'."
+    },
+    {
+      "pattern": "what do you",
+      "spoken": "whaddaya",
+      "kind": "reduction",
+      "note": "'what do you' compresses into two fast beats: 'whaddaya'."
+    },
+    {
+      "pattern": "would not have",
+      "spoken": "wouldn-əv",
+      "kind": "reduction",
+      "note": "'not' contracts and 'have' drops to weak 'uv' or 'uh'."
+    },
+    {
+      "pattern": "able to",
+      "spoken": "able-tə",
+      "kind": "reduction",
+      "note": "'to' attaches lightly as a weak 'tuh' onto 'able'."
+    },
+    {
+      "pattern": "about you",
+      "spoken": "aboucha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' merge into 'ch' across the boundary."
+    },
+    {
+      "pattern": "all of",
+      "spoken": "all-əv",
+      "kind": "reduction",
+      "note": "'all' links straight into weak 'uv'."
+    },
+    {
+      "pattern": "amount of",
+      "spoken": "ə-moun-əv",
+      "kind": "reduction",
+      "note": "Final 't' softens after 'n' as it links into weak 'uv'."
+    },
+    {
+      "pattern": "and a",
+      "spoken": "ən-ə",
+      "kind": "reduction",
+      "note": "'and' drops its 'd' and links 'n' directly into 'a'."
+    },
+    {
+      "pattern": "and the",
+      "spoken": "ən-ðə",
+      "kind": "reduction",
+      "note": "'and' drops its 'd' before 'the', sounding like 'un-the'."
+    },
+    {
+      "pattern": "and then",
+      "spoken": "ən-ðen",
+      "kind": "reduction",
+      "note": "'and' drops its 'd' before 'then': 'un-then'."
+    },
+    {
+      "pattern": "are you",
+      "spoken": "er-yə",
+      "kind": "reduction",
+      "note": "Both 'are' and 'you' reduce to quick unstressed beats."
+    },
+    {
+      "pattern": "aren't you",
+      "spoken": "arntcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' merge into 'ch': 'arntcha'."
+    },
+    {
+      "pattern": "as a",
+      "spoken": "əz-ə",
+      "kind": "reduction",
+      "note": "'as' weakens to 'uz' and links straight into 'a'."
+    },
+    {
+      "pattern": "ask her",
+      "spoken": "ask-er",
+      "kind": "reduction",
+      "note": "Unstressed 'her' drops its 'h', linking 'k' into 'er'."
+    },
+    {
+      "pattern": "ask him",
+      "spoken": "ask-im",
+      "kind": "reduction",
+      "note": "Unstressed 'him' drops its 'h', linking 'k' into 'im'."
+    },
+    {
+      "pattern": "at a",
+      "spoken": "ad-ə",
+      "kind": "reduction",
+      "note": "'t' flaps between vowels: 'at a' sounds like 'adda'."
+    },
+    {
+      "pattern": "at all",
+      "spoken": "ə-tall",
+      "kind": "reduction",
+      "note": "'t' hops onto 'all', making 'at all' sound like 'uh-tall'."
+    },
+    {
+      "pattern": "at her",
+      "spoken": "ad-er",
+      "kind": "reduction",
+      "note": "'t' flaps and 'her' drops its 'h': 'ad-er'."
+    },
+    {
+      "pattern": "at him",
+      "spoken": "ad-im",
+      "kind": "reduction",
+      "note": "'t' flaps and 'him' drops its 'h': 'ad-im'."
+    },
+    {
+      "pattern": "at least",
+      "spoken": "at-lees",
+      "kind": "reduction",
+      "note": "Final 't' in 'least' frequently elides before a consonant."
+    },
+    {
+      "pattern": "at the",
+      "spoken": "at-ðə",
+      "kind": "reduction",
+      "note": "'t' goes unreleased right into 'th' of 'the'."
+    },
+    {
+      "pattern": "back to",
+      "spoken": "bak-tə",
+      "kind": "reduction",
+      "note": "'to' reduces to a quick schwa after 'back'."
+    },
+    {
+      "pattern": "because of",
+      "spoken": "cuz-əv",
+      "kind": "reduction",
+      "note": "'because' clips its first syllable and 'of' weakens to 'uv'."
+    },
+    {
+      "pattern": "bet you",
+      "spoken": "betcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' fuse into 'ch': 'betcha'."
+    },
+    {
+      "pattern": "both of",
+      "spoken": "bo-thəv",
+      "kind": "reduction",
+      "note": "'both' flows smoothly into weak 'uv'."
+    },
+    {
+      "pattern": "but you",
+      "spoken": "butcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' can blend into 'ch' when spoken rapidly."
+    },
+    {
+      "pattern": "by the",
+      "spoken": "bə-ðə",
+      "kind": "reduction",
+      "note": "'by' and 'the' speed up as an unstressed pair."
+    },
+    {
+      "pattern": "can be",
+      "spoken": "kən-bi",
+      "kind": "reduction",
+      "note": "'can' reduces to 'kun' before weak 'be'."
+    },
+    {
+      "pattern": "can you",
+      "spoken": "kən-yə",
+      "kind": "reduction",
+      "note": "'can' drops to 'kən' and 'you' drops to 'ya'."
+    },
+    {
+      "pattern": "can't you",
+      "spoken": "cantcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' fuse into 'ch': 'cantcha'."
+    },
+    {
+      "pattern": "check out",
+      "spoken": "che-kout",
+      "kind": "reduction",
+      "note": "'k' links straight into 'out', sounding like 'che-kout'."
+    },
+    {
+      "pattern": "close to",
+      "spoken": "clos-tə",
+      "kind": "reduction",
+      "note": "'to' weakens to 'tuh' right after 'close'."
+    },
+    {
+      "pattern": "come on",
+      "spoken": "c'mon",
+      "kind": "reduction",
+      "note": "'come' shortens and links 'm' right into 'on'."
+    },
+    {
+      "pattern": "come to",
+      "spoken": "come-tə",
+      "kind": "reduction",
+      "note": "'to' weakens to a quick schwa after 'come'."
+    },
+    {
+      "pattern": "could be",
+      "spoken": "kəd-bi",
+      "kind": "reduction",
+      "note": "'could' weakens and 'd' softens before 'b'."
+    },
+    {
+      "pattern": "could have",
+      "spoken": "coulda",
+      "kind": "reduction",
+      "note": "'have' reduces to 'uh', blending 'could have' into 'coulda'."
+    },
+    {
+      "pattern": "could you",
+      "spoken": "couldja",
+      "kind": "coalescence",
+      "note": "'d' + 'y' blend into 'j', producing 'couldja'."
+    },
+    {
+      "pattern": "couldn't have",
+      "spoken": "couldn-əv",
+      "kind": "reduction",
+      "note": "Final 't' drops and 'have' loses its 'h': 'couldn-uv'."
+    },
+    {
+      "pattern": "did he",
+      "spoken": "did-ee",
+      "kind": "reduction",
+      "note": "Unstressed 'he' drops its 'h' and links onto 'did'."
+    },
+    {
+      "pattern": "did you",
+      "spoken": "didja",
+      "kind": "coalescence",
+      "note": "'d' + 'y' fuse into a 'j' sound and 'you' reduces to 'uh'."
+    },
+    {
+      "pattern": "didn't you",
+      "spoken": "didntcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' fuse into 'ch': 'didntcha'."
+    },
+    {
+      "pattern": "do you",
+      "spoken": "d'ya",
+      "kind": "reduction",
+      "note": "'do' loses its vowel and merges with weak 'you': 'dya' or 'jə'."
+    },
+    {
+      "pattern": "does he",
+      "spoken": "duz-ee",
+      "kind": "reduction",
+      "note": "Unstressed 'he' drops its 'h', linking 'z' into 'ee'."
+    },
+    {
+      "pattern": "don't know",
+      "spoken": "dunno",
+      "kind": "reduction",
+      "note": "'t' drops and vowels reduce, sounding like 'dunno'."
+    },
+    {
+      "pattern": "don't you",
+      "spoken": "dontcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' fuse into 'ch', sounding like 'dontcha'."
+    },
+    {
+      "pattern": "figure out",
+      "spoken": "figyer-out",
+      "kind": "reduction",
+      "note": "Final 'r' links directly into 'out'."
+    },
+    {
+      "pattern": "find out",
+      "spoken": "fin-dout",
+      "kind": "reduction",
+      "note": "'d' jumps onto 'out', sounding like 'fin-dout'."
+    },
+    {
+      "pattern": "for a",
+      "spoken": "fer-ə",
+      "kind": "reduction",
+      "note": "'for' weakens to 'fer' and links straight into 'a'."
+    },
+    {
+      "pattern": "for her",
+      "spoken": "fer-er",
+      "kind": "reduction",
+      "note": "'for' weakens to 'fer' and 'her' drops its 'h'."
+    },
+    {
+      "pattern": "for him",
+      "spoken": "fer-im",
+      "kind": "reduction",
+      "note": "'for' weakens to 'fer' and 'him' drops its 'h'."
+    },
+    {
+      "pattern": "for the",
+      "spoken": "fer-ðə",
+      "kind": "reduction",
+      "note": "'for' reduces to 'fer' before 'the'."
+    },
+    {
+      "pattern": "for them",
+      "spoken": "fer-əm",
+      "kind": "reduction",
+      "note": "'for' weakens to 'fer' and 'them' often reduces to 'um'."
+    },
+    {
+      "pattern": "for us",
+      "spoken": "fer-əs",
+      "kind": "reduction",
+      "note": "'for' weakens to 'fer' and links 'r' directly into 'us'."
+    },
+    {
+      "pattern": "from around",
+      "spoken": "frəm-ə-round",
+      "kind": "reduction",
+      "note": "'from' reduces to 'frum' and links 'm' into 'around'."
+    },
+    {
+      "pattern": "from the",
+      "spoken": "frəm-ðə",
+      "kind": "reduction",
+      "note": "'from' shrinks to 'frum' before 'the'."
+    },
+    {
+      "pattern": "get to",
+      "spoken": "getta",
+      "kind": "reduction",
+      "note": "Two 't' stops merge into one flap before unstressed 'to'."
+    },
+    {
+      "pattern": "get you",
+      "spoken": "getcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' merge into 'ch': 'getcha'."
+    },
+    {
+      "pattern": "give her",
+      "spoken": "giv-er",
+      "kind": "reduction",
+      "note": "'her' loses its initial 'h' and links directly to 'give'."
+    },
+    {
+      "pattern": "give him",
+      "spoken": "giv-im",
+      "kind": "reduction",
+      "note": "'him' loses its initial 'h' and links directly to 'give'."
+    },
+    {
+      "pattern": "give me",
+      "spoken": "gimme",
+      "kind": "reduction",
+      "note": "'v' assimilates into 'm', producing 'gimme'."
+    },
+    {
+      "pattern": "go to",
+      "spoken": "go-də",
+      "kind": "reduction",
+      "note": "'t' between vowels flaps to a quick 'd' sound."
+    },
+    {
+      "pattern": "going on",
+      "spoken": "goin-on",
+      "kind": "reduction",
+      "note": "'-ing' often relaxes and links smoothly into 'on'."
+    },
+    {
+      "pattern": "going to",
+      "spoken": "gonna",
+      "kind": "reduction",
+      "note": "'going to' compresses into two unstressed syllables before a verb."
+    },
+    {
+      "pattern": "got to",
+      "spoken": "gotta",
+      "kind": "reduction",
+      "note": "Adjacent 't' sounds fuse into a single quick flap plus schwa."
+    },
+    {
+      "pattern": "got you",
+      "spoken": "gotcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' merge into 'ch', sounding like 'gotcha'."
+    },
+    {
+      "pattern": "had to",
+      "spoken": "hadda",
+      "kind": "reduction",
+      "note": "'d' and 't' merge into a soft flap before unstressed 'to'."
+    },
+    {
+      "pattern": "happy to",
+      "spoken": "happy-tə",
+      "kind": "reduction",
+      "note": "'to' softens to 'tuh' after the final vowel."
+    },
+    {
+      "pattern": "has to",
+      "spoken": "hasta",
+      "kind": "reduction",
+      "note": "'s' stays voiceless before 't', blending 'has to' into 'hasta'."
+    },
+    {
+      "pattern": "have to",
+      "spoken": "hafta",
+      "kind": "reduction",
+      "note": "'v' devoices to 'f' before 't', and 'to' weakens to 'uh'."
+    },
+    {
+      "pattern": "have you",
+      "spoken": "həv-yə",
+      "kind": "reduction",
+      "note": "'have' weakens and links smoothly into 'ya'."
+    },
+    {
+      "pattern": "how about",
+      "spoken": "how-bout",
+      "kind": "reduction",
+      "note": "Initial 'a-' in 'about' often drops after 'how'."
+    },
+    {
+      "pattern": "how to",
+      "spoken": "how-tə",
+      "kind": "reduction",
+      "note": "'to' weakens to 'tuh' or a soft flap 'howda'."
+    },
+    {
+      "pattern": "i mean",
+      "spoken": "ə-mean",
+      "kind": "reduction",
+      "note": "Filler 'I mean' often shortens 'I' to a quick glide."
+    },
+    {
+      "pattern": "if you",
+      "spoken": "if-yə",
+      "kind": "reduction",
+      "note": "'you' reduces to weak 'ya' right after 'if'."
+    },
+    {
+      "pattern": "if you're",
+      "spoken": "if-yer",
+      "kind": "reduction",
+      "note": "'you're' weakens to 'yer' and attaches to 'if'."
+    },
+    {
+      "pattern": "in a",
+      "spoken": "in-ə",
+      "kind": "reduction",
+      "note": "'n' links cleanly into weak 'a': 'in-uh'."
+    },
+    {
+      "pattern": "in fact",
+      "spoken": "in-fak",
+      "kind": "reduction",
+      "note": "Final 't' in 'fact' often softens or drops before consonants."
+    },
+    {
+      "pattern": "in the",
+      "spoken": "in-ðə",
+      "kind": "reduction",
+      "note": "'in' and 'the' fuse into one quick unstressed pickup."
+    },
+    {
+      "pattern": "in them",
+      "spoken": "in-əm",
+      "kind": "reduction",
+      "note": "'them' can drop 'th' after 'n', sounding like 'in-um'."
+    },
+    {
+      "pattern": "instead of",
+      "spoken": "insteada",
+      "kind": "reduction",
+      "note": "'of' loses its 'f' before consonants, sounding like 'insteada'."
+    },
+    {
+      "pattern": "is he",
+      "spoken": "iz-ee",
+      "kind": "reduction",
+      "note": "'he' loses its 'h', blending 'is he' into 'iz-ee'."
+    },
+    {
+      "pattern": "isn't it",
+      "spoken": "izn-it",
+      "kind": "reduction",
+      "note": "'t' softens or flaps between 'n' and 'it'."
+    },
+    {
+      "pattern": "kind of",
+      "spoken": "kinda",
+      "kind": "reduction",
+      "note": "Final 'f' drops in 'of', merging 'kind of' into 'kinda'."
+    },
+    {
+      "pattern": "learn about",
+      "spoken": "learn-ə-bout",
+      "kind": "reduction",
+      "note": "'n' links straight into 'about'."
+    },
+    {
+      "pattern": "let me",
+      "spoken": "lemme",
+      "kind": "reduction",
+      "note": "'t' drops before 'm', fusing 'let me' into 'lemme'."
+    },
+    {
+      "pattern": "let you",
+      "spoken": "letcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' merge into 'ch': 'letcha'."
+    },
+    {
+      "pattern": "likely to",
+      "spoken": "likely-tə",
+      "kind": "reduction",
+      "note": "'to' weakens to an unstressed 'tuh'."
+    },
+    {
+      "pattern": "listen to",
+      "spoken": "lissen-tə",
+      "kind": "reduction",
+      "note": "'to' reduces to a light 'tuh' attached to 'listen'."
+    },
+    {
+      "pattern": "lots of",
+      "spoken": "lotsa",
+      "kind": "reduction",
+      "note": "'of' drops its 'f' and attaches as '-uh' to 'lots'."
+    },
+    {
+      "pattern": "meet you",
+      "spoken": "meetcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' fuse into 'ch' at the boundary."
+    },
+    {
+      "pattern": "might have",
+      "spoken": "mighta",
+      "kind": "reduction",
+      "note": "'t' flaps and 'have' weakens to 'uh': 'mighta'."
+    },
+    {
+      "pattern": "most of",
+      "spoken": "mos-təv",
+      "kind": "reduction",
+      "note": "'t' links directly across into weak 'uv'."
+    },
+    {
+      "pattern": "must have",
+      "spoken": "musta",
+      "kind": "reduction",
+      "note": "'have' drops 'h' and 'v', turning 'must have' into 'musta'."
+    },
+    {
+      "pattern": "need to",
+      "spoken": "needa",
+      "kind": "reduction",
+      "note": "'d' absorbs 't' and 'to' reduces to a quick schwa."
+    },
+    {
+      "pattern": "need you",
+      "spoken": "needja",
+      "kind": "coalescence",
+      "note": "'d' + 'y' merge into 'j' in fast connected speech."
+    },
+    {
+      "pattern": "next to",
+      "spoken": "neks-tə",
+      "kind": "reduction",
+      "note": "The 't' in 'next' merges with the 't' in weak 'to'."
+    },
+    {
+      "pattern": "none of",
+      "spoken": "nun-əv",
+      "kind": "reduction",
+      "note": "'none' links directly into unstressed 'uv'."
+    },
+    {
+      "pattern": "of a",
+      "spoken": "əv-ə",
+      "kind": "reduction",
+      "note": "'of' links its 'v' into weak 'uh': 'uv-uh'."
+    },
+    {
+      "pattern": "of course",
+      "spoken": "əv-course",
+      "kind": "reduction",
+      "note": "'of' shrinks to a quick 'uv' or 'uh' before 'course'."
+    },
+    {
+      "pattern": "of it",
+      "spoken": "əv-it",
+      "kind": "reduction",
+      "note": "'of' links its 'v' directly onto 'it': 'uv-it'."
+    },
+    {
+      "pattern": "of the",
+      "spoken": "əv-ðə",
+      "kind": "reduction",
+      "note": "'of' weakens to 'uv' or 'uh' right before unstressed 'the'."
+    },
+    {
+      "pattern": "of them",
+      "spoken": "əv-əm",
+      "kind": "reduction",
+      "note": "'them' often drops 'th' after 'of', sounding like 'uv-um'."
+    },
+    {
+      "pattern": "of us",
+      "spoken": "əv-əs",
+      "kind": "reduction",
+      "note": "'v' links into weak 'us': 'uv-us'."
+    },
+    {
+      "pattern": "on a",
+      "spoken": "on-ə",
+      "kind": "reduction",
+      "note": "'n' links cleanly into weak 'a': 'on-uh'."
+    },
+    {
+      "pattern": "on the",
+      "spoken": "on-ðə",
+      "kind": "reduction",
+      "note": "'on' links directly into weak 'the'."
+    },
+    {
+      "pattern": "on them",
+      "spoken": "on-əm",
+      "kind": "reduction",
+      "note": "'them' softens to 'um' after 'on'."
+    },
+    {
+      "pattern": "one of",
+      "spoken": "wun-əv",
+      "kind": "reduction",
+      "note": "'one' links cleanly into unstressed 'uv'."
+    },
+    {
+      "pattern": "or a",
+      "spoken": "er-ə",
+      "kind": "reduction",
+      "note": "'or' weakens to 'er' and links smoothly into 'a'."
+    },
+    {
+      "pattern": "or the",
+      "spoken": "er-ðə",
+      "kind": "reduction",
+      "note": "'or' reduces to 'er' before 'the'."
+    },
+    {
+      "pattern": "ought to",
+      "spoken": "oughta",
+      "kind": "reduction",
+      "note": "Double 't' merges into one quick flap followed by schwa."
+    },
+    {
+      "pattern": "out of",
+      "spoken": "outta",
+      "kind": "reduction",
+      "note": "'t' flaps and 'of' weakens to schwa, producing 'outta'."
+    },
+    {
+      "pattern": "point out",
+      "spoken": "poin-tout",
+      "kind": "reduction",
+      "note": "'t' jumps directly onto 'out'."
+    },
+    {
+      "pattern": "put you",
+      "spoken": "putcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' fuse into 'ch' in natural speech."
+    },
+    {
+      "pattern": "ready to",
+      "spoken": "ready-tə",
+      "kind": "reduction",
+      "note": "'to' softens to 'tuh' or 'duh' after a vowel."
+    },
+    {
+      "pattern": "should be",
+      "spoken": "shəd-bi",
+      "kind": "reduction",
+      "note": "'should' weakens and 'd' softens before 'b'."
+    },
+    {
+      "pattern": "should have",
+      "spoken": "shoulda",
+      "kind": "reduction",
+      "note": "'have' weakens to 'uh', creating 'shoulda'."
+    },
+    {
+      "pattern": "should you",
+      "spoken": "shouldja",
+      "kind": "coalescence",
+      "note": "'d' + 'y' coalesce into 'j': 'shouldja'."
+    },
+    {
+      "pattern": "shouldn't have",
+      "spoken": "shouldn-əv",
+      "kind": "reduction",
+      "note": "Final 't' drops and 'have' loses its 'h': 'shouldn-uv'."
+    },
+    {
+      "pattern": "some of",
+      "spoken": "sum-əv",
+      "kind": "reduction",
+      "note": "'some' links directly into weak 'uv'."
+    },
+    {
+      "pattern": "sort of",
+      "spoken": "sorta",
+      "kind": "reduction",
+      "note": "'t' flaps and 'of' loses its 'f', sounding like 'sorta'."
+    },
+    {
+      "pattern": "such as",
+      "spoken": "such-əz",
+      "kind": "reduction",
+      "note": "'as' weakens to 'uz' and links onto 'such'."
+    },
+    {
+      "pattern": "supposed to",
+      "spoken": "supposta",
+      "kind": "reduction",
+      "note": "Final '-d' assimilates into 't' and 'to' weakens to 'uh'."
+    },
+    {
+      "pattern": "talk about",
+      "spoken": "talk-ə-bout",
+      "kind": "reduction",
+      "note": "'k' links into weak 'a-' of 'about'."
+    },
+    {
+      "pattern": "talk to",
+      "spoken": "talk-tə",
+      "kind": "reduction",
+      "note": "'to' shrinks to an unstressed 'tuh'."
+    },
+    {
+      "pattern": "tell her",
+      "spoken": "tell-er",
+      "kind": "reduction",
+      "note": "Unstressed 'her' drops its 'h' and links onto 'tell'."
+    },
+    {
+      "pattern": "tell him",
+      "spoken": "tell-im",
+      "kind": "reduction",
+      "note": "Unstressed 'him' drops its 'h' and links onto 'tell'."
+    },
+    {
+      "pattern": "that a",
+      "spoken": "thadda",
+      "kind": "reduction",
+      "note": "'t' flaps between vowels before weak 'a'."
+    },
+    {
+      "pattern": "that you",
+      "spoken": "thatcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' coalesce into 'ch' and 'you' weakens."
+    },
+    {
+      "pattern": "that you're",
+      "spoken": "thatchur",
+      "kind": "coalescence",
+      "note": "'t' + 'y' often blend into 'ch' before unstressed 'you're'."
+    },
+    {
+      "pattern": "there are",
+      "spoken": "ther-er",
+      "kind": "reduction",
+      "note": "'are' weakens to 'er' right after 'there'."
+    },
+    {
+      "pattern": "think about",
+      "spoken": "think-ə-bout",
+      "kind": "reduction",
+      "note": "'k' links directly into unstressed 'a-' of 'about'."
+    },
+    {
+      "pattern": "to her",
+      "spoken": "tə-er",
+      "kind": "reduction",
+      "note": "'to' weakens and 'her' often drops its 'h'."
+    },
+    {
+      "pattern": "to him",
+      "spoken": "tə-im",
+      "kind": "reduction",
+      "note": "'to' weakens and 'him' often drops its 'h'."
+    },
+    {
+      "pattern": "to the",
+      "spoken": "tə-ðə",
+      "kind": "reduction",
+      "note": "'to' weakens to 'tuh' before 'the'."
+    },
+    {
+      "pattern": "to them",
+      "spoken": "tə-əm",
+      "kind": "reduction",
+      "note": "'to' and 'them' compress into two quick weak beats."
+    },
+    {
+      "pattern": "told you",
+      "spoken": "toldja",
+      "kind": "coalescence",
+      "note": "'d' + 'y' merge into a 'j' sound across the word boundary."
+    },
+    {
+      "pattern": "trying to",
+      "spoken": "tryna",
+      "kind": "reduction",
+      "note": "In fast speech '-ing to' compresses into 'tryna' or 'tryin-tə'."
+    },
+    {
+      "pattern": "turn out",
+      "spoken": "tur-nout",
+      "kind": "reduction",
+      "note": "'n' links cleanly into 'out'."
+    },
+    {
+      "pattern": "up to",
+      "spoken": "up-tə",
+      "kind": "reduction",
+      "note": "'to' loses its vowel and clips onto 'up'."
+    },
+    {
+      "pattern": "used to",
+      "spoken": "yoosta",
+      "kind": "reduction",
+      "note": "Voiced 's/d' devoices before 't', fusing into 'yoosta'."
+    },
+    {
+      "pattern": "want to",
+      "spoken": "wanna",
+      "kind": "reduction",
+      "note": "The 't' drops between 'n' and unstressed 'to', producing 'wanna'."
+    },
+    {
+      "pattern": "wants to",
+      "spoken": "wantsta",
+      "kind": "reduction",
+      "note": "'to' shrinks to a schwa after the '-ts' cluster."
+    },
+    {
+      "pattern": "was he",
+      "spoken": "wəz-ee",
+      "kind": "reduction",
+      "note": "'was' weakens and 'he' drops its 'h': 'wuz-ee'."
+    },
+    {
+      "pattern": "were you",
+      "spoken": "wer-yə",
+      "kind": "reduction",
+      "note": "Both 'were' and 'you' stay unstressed and linked."
+    },
+    {
+      "pattern": "what a",
+      "spoken": "wadda",
+      "kind": "reduction",
+      "note": "'t' flaps between vowels and 'a' weakens: 'wadda'."
+    },
+    {
+      "pattern": "what about",
+      "spoken": "wadda-bout",
+      "kind": "reduction",
+      "note": "'t' flaps into 'about', sounding like 'waddabout'."
+    },
+    {
+      "pattern": "what you",
+      "spoken": "whatcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' fuse into 'ch' and 'you' weakens to 'uh'."
+    },
+    {
+      "pattern": "what you're",
+      "spoken": "whatchur",
+      "kind": "coalescence",
+      "note": "'t' + 'y' blend into 'ch', turning 'what you're' into 'whatchur'."
+    },
+    {
+      "pattern": "when you",
+      "spoken": "when-yə",
+      "kind": "reduction",
+      "note": "'you' weakens to 'ya' and links onto 'when'."
+    },
+    {
+      "pattern": "where to",
+      "spoken": "where-tə",
+      "kind": "reduction",
+      "note": "'to' shrinks to a quick schwa after 'where'."
+    },
+    {
+      "pattern": "where you",
+      "spoken": "where-yə",
+      "kind": "reduction",
+      "note": "'you' reduces to 'ya' after 'where'."
+    },
+    {
+      "pattern": "will be",
+      "spoken": "wəl-bi",
+      "kind": "reduction",
+      "note": "'will' weakens to 'wul' before 'be'."
+    },
+    {
+      "pattern": "will you",
+      "spoken": "will-yə",
+      "kind": "reduction",
+      "note": "'you' weakens to 'ya' after 'will'."
+    },
+    {
+      "pattern": "with a",
+      "spoken": "with-ə",
+      "kind": "reduction",
+      "note": "'th' links right into weak 'a': 'with-uh'."
+    },
+    {
+      "pattern": "with her",
+      "spoken": "with-er",
+      "kind": "reduction",
+      "note": "'her' loses its 'h' and attaches to 'with'."
+    },
+    {
+      "pattern": "with him",
+      "spoken": "with-im",
+      "kind": "reduction",
+      "note": "'him' loses its 'h' and attaches to 'with'."
+    },
+    {
+      "pattern": "with the",
+      "spoken": "with-ðə",
+      "kind": "reduction",
+      "note": "Adjacent 'th' sounds merge into one smooth consonant."
+    },
+    {
+      "pattern": "with them",
+      "spoken": "with-əm",
+      "kind": "reduction",
+      "note": "'them' frequently softens to 'um' in fast speech."
+    },
+    {
+      "pattern": "won't you",
+      "spoken": "wontcha",
+      "kind": "coalescence",
+      "note": "'t' + 'y' blend into 'ch': 'wontcha'."
+    },
+    {
+      "pattern": "would be",
+      "spoken": "wəd-bi",
+      "kind": "reduction",
+      "note": "'would' weakens and 'd' softens before 'b'."
+    },
+    {
+      "pattern": "would have",
+      "spoken": "woulda",
+      "kind": "reduction",
+      "note": "'have' drops its 'h' and 'v', fusing into 'woulda'."
+    },
+    {
+      "pattern": "would you",
+      "spoken": "wouldja",
+      "kind": "coalescence",
+      "note": "'d' + 'y' blend into 'j', making 'would you' sound like 'wouldja'."
+    },
+    {
+      "pattern": "wouldn't have",
+      "spoken": "wouldn-əv",
+      "kind": "reduction",
+      "note": "Final 't' drops and 'have' loses its 'h': 'wouldn-uv'."
+    },
+    {
+      "pattern": "you can",
+      "spoken": "yə-kən",
+      "kind": "reduction",
+      "note": "Both 'you' and 'can' weaken to quick unstressed beats."
+    },
+    {
+      "pattern": "you know",
+      "spoken": "yə-know",
+      "kind": "reduction",
+      "note": "'you' shrinks to a quick schwa before 'know'."
+    },
+    {
+      "pattern": "a",
+      "spoken": "ə",
+      "kind": "weak",
+      "note": "Unstressed 'a' sounds like a quick 'uh' (schwa), never 'ay'."
+    },
+    {
+      "pattern": "an",
+      "spoken": "ən",
+      "kind": "weak",
+      "note": "Unstressed 'an' reduces to 'un' and links to the next vowel."
+    },
+    {
+      "pattern": "and",
+      "spoken": "ən",
+      "kind": "weak",
+      "note": "Unstressed 'and' drops its 'd' and weakens to 'un' or 'n'."
+    },
+    {
+      "pattern": "are",
+      "spoken": "ər",
+      "kind": "weak",
+      "note": "Unstressed 'are' reduces to a quick 'er'."
+    },
+    {
+      "pattern": "as",
+      "spoken": "əz",
+      "kind": "weak",
+      "note": "Unstressed 'as' weakens to 'uz'."
+    },
+    {
+      "pattern": "at",
+      "spoken": "ət",
+      "kind": "weak",
+      "note": "Unstressed 'at' weakens to 'ut'."
+    },
+    {
+      "pattern": "but",
+      "spoken": "bət",
+      "kind": "weak",
+      "note": "Unstressed 'but' weakens to 'but' with a short schwa."
+    },
+    {
+      "pattern": "can",
+      "spoken": "kən",
+      "kind": "weak",
+      "note": "Positive 'can' almost always reduces to 'kun' (unlike stressed 'can't')."
+    },
+    {
+      "pattern": "could",
+      "spoken": "kəd",
+      "kind": "weak",
+      "note": "Unstressed 'could' weakens to 'kud'."
+    },
+    {
+      "pattern": "for",
+      "spoken": "fər",
+      "kind": "weak",
+      "note": "Unstressed 'for' compresses to 'fer'."
+    },
+    {
+      "pattern": "from",
+      "spoken": "frəm",
+      "kind": "weak",
+      "note": "Unstressed 'from' reduces its vowel to 'frum'."
+    },
+    {
+      "pattern": "had",
+      "spoken": "əd",
+      "kind": "weak",
+      "note": "As a helper verb, 'had' weakens to 'hud' or 'ud'."
+    },
+    {
+      "pattern": "has",
+      "spoken": "əz",
+      "kind": "weak",
+      "note": "As a helper verb, 'has' weakens to 'huz' or 'uz'."
+    },
+    {
+      "pattern": "have",
+      "spoken": "əv",
+      "kind": "weak",
+      "note": "As a helper verb, 'have' weakens to 'huv' or 'uv'."
+    },
+    {
+      "pattern": "her",
+      "spoken": "ər",
+      "kind": "weak",
+      "note": "Unstressed 'her' often drops its 'h', sounding like 'er'."
+    },
+    {
+      "pattern": "him",
+      "spoken": "ɪm",
+      "kind": "weak",
+      "note": "Unstressed 'him' often drops its 'h', sounding like 'im'."
+    },
+    {
+      "pattern": "his",
+      "spoken": "ɪz",
+      "kind": "weak",
+      "note": "Unstressed 'his' often drops its 'h', sounding like 'iz'."
+    },
+    {
+      "pattern": "into",
+      "spoken": "ɪntə",
+      "kind": "weak",
+      "note": "The second syllable of 'into' weakens to 'tuh'."
+    },
+    {
+      "pattern": "must",
+      "spoken": "məst",
+      "kind": "weak",
+      "note": "Unstressed 'must' weakens to 'must' (and often drops 't')."
+    },
+    {
+      "pattern": "of",
+      "spoken": "əv",
+      "kind": "weak",
+      "note": "Unstressed 'of' weakens to 'uv' (or 'uh' before consonants)."
+    },
+    {
+      "pattern": "or",
+      "spoken": "ər",
+      "kind": "weak",
+      "note": "Unstressed 'or' compresses to 'er'."
+    },
+    {
+      "pattern": "should",
+      "spoken": "ʃəd",
+      "kind": "weak",
+      "note": "Unstressed 'should' weakens to 'shud'."
+    },
+    {
+      "pattern": "some",
+      "spoken": "səm",
+      "kind": "weak",
+      "note": "Before a noun, unstressed 'some' weakens to 'sum'."
+    },
+    {
+      "pattern": "than",
+      "spoken": "ðən",
+      "kind": "weak",
+      "note": "Unstressed 'than' weakens to 'thun'."
+    },
+    {
+      "pattern": "that",
+      "spoken": "ðət",
+      "kind": "weak",
+      "note": "As a connector (not pointing), 'that' weakens to 'thut'."
+    },
+    {
+      "pattern": "the",
+      "spoken": "ðə",
+      "kind": "weak",
+      "note": "Unstressed 'the' reduces to 'thuh' before consonants, 'thee' before vowels."
+    },
+    {
+      "pattern": "them",
+      "spoken": "ðəm",
+      "kind": "weak",
+      "note": "Unstressed 'them' weakens to 'thum' or 'um'."
+    },
+    {
+      "pattern": "to",
+      "spoken": "tə",
+      "kind": "weak",
+      "note": "Unstressed 'to' shrinks to 'tuh' before consonants."
+    },
+    {
+      "pattern": "us",
+      "spoken": "əs",
+      "kind": "weak",
+      "note": "Unstressed 'us' reduces to 'us' (schwa)."
+    },
+    {
+      "pattern": "was",
+      "spoken": "wəz",
+      "kind": "weak",
+      "note": "Unstressed 'was' weakens to 'wuz'."
+    },
+    {
+      "pattern": "we're",
+      "spoken": "wər",
+      "kind": "weak",
+      "note": "Unstressed 'we're' often shortens to 'wer'."
+    },
+    {
+      "pattern": "were",
+      "spoken": "wər",
+      "kind": "weak",
+      "note": "Unstressed 'were' weakens to 'wer'."
+    },
+    {
+      "pattern": "would",
+      "spoken": "wəd",
+      "kind": "weak",
+      "note": "Unstressed 'would' weakens to 'wud'."
+    },
+    {
+      "pattern": "you",
+      "spoken": "yə",
+      "kind": "weak",
+      "note": "Unstressed 'you' often relaxes to 'ya'."
+    },
+    {
+      "pattern": "you're",
+      "spoken": "yər",
+      "kind": "weak",
+      "note": "Unstressed 'you're' sounds just like quick 'yer'."
+    },
+    {
+      "pattern": "your",
+      "spoken": "yər",
+      "kind": "weak",
+      "note": "Unstressed 'your' compresses to 'yer'."
+    }
+  ]
+}
