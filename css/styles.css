@@ -610,8 +610,8 @@ kbd {
 }
 
 .phrase-dot {
-  min-width: 36px;
-  min-height: 36px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border-strong);
   background: var(--surface-raised);
@@ -1184,10 +1184,31 @@ kbd {
   margin: 8px 0 10px;
 }
 
+.word-bank-gate {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.word-bank-gate[hidden] {
+  display: none;
+}
+
+.word-bank-gate-btn {
+  width: 100%;
+  justify-content: center;
+  border-style: dashed;
+  background: var(--surface-raised);
+}
+
 .word-bank {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.word-bank[hidden] {
+  display: none;
 }
 
 .bank-chip,
