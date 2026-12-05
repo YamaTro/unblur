@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unblur — Offline Connected-Speech Decoder &amp; Spaced Listening Bridge</title>
+  <meta name="description" content="Break the caption trap. Decode natural-speed spoken English offline with Connected-Speech X-Ray, a 4-rung fading scaffold, and spaced re-listening.">
+  <meta name="theme-color" content="#0B63CE">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main workspace</a>
+
+  <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" width="36" height="36" class="brand-mark">
+        <div class="brand-text">
+          <h1 class="brand-title">Unblur</h1>
+          <p class="brand-sub">Offline Connected-Speech Decoder</p>
+        </div>
+      </div>
+
+      <div class="a11y-controls" role="group" aria-label="Display and accessibility settings">
+        <label class="theme-picker" for="theme-select">
+          <span class="sr-only">Color theme</span>
+          <select id="theme-select" class="control-select" aria-label="Color theme">
+            <option value="light">Light theme</option>
+            <option value="dark">Dark theme</option>
+            <option value="high-contrast">High contrast</option>
+          </select>
+        </label>
+
+        <button type="button" id="font-toggle" class="control-btn" aria-pressed="false" title="Switch to Atkinson Hyperlegible font">
+          <span class="btn-sym" aria-hidden="true">Aa</span>
+          <span class="btn-label">Atkinson</span>
+        </button>
+
+        <button type="button" id="shortcuts-toggle" class="control-btn" aria-expanded="false" aria-controls="shortcuts-panel" title="Show keyboard shortcuts">
+          <span class="btn-sym" aria-hidden="true">?</span>
+          <span class="btn-label">Keys</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="primary-nav" aria-label="Primary sections">
+      <div class="nav-inner" role="tablist">
+        <button type="button" role="tab" id="tab-listen" class="nav-tab is-active" aria-selected="true" aria-controls="panel-listen" data-tab="listen">
+          Listen &amp; Decode
+        </button>
+        <button type="button" role="tab" id="tab-review" class="nav-tab" aria-selected="false" aria-controls="panel-review" data-tab="review">
+          Spaced Review
+          <span id="review-badge" class="nav-badge" aria-label="due review items">0</span>
+        </button>
+        <button type="button" role="tab" id="tab-material" class="nav-tab" aria-selected="false" aria-controls="panel-material" data-tab="material">
+          Your Material
+        </button>
+      </div>
+    </nav>
+
+    <aside id="shortcuts-panel" class="shortcuts-panel" hidden aria-label="Keyboard shortcuts">
+      <div class="shortcuts-inner">
+        <div class="shortcut-item"><kbd>Space</kbd> Replay phrase</div>
+        <div class="shortcut-item"><kbd>S</kbd> Toggle 0.75x slow</div>
+        <div class="shortcut-item"><kbd>H</kbd> Next support rung</div>
+        <div class="shortcut-item"><kbd>←</kbd> / <kbd>→</kbd> Prev / Next phrase</div>
+        <div class="shortcut-item"><kbd>1</kbd>–<kbd>9</kbd> Pick word-bank chip</div>
+        <div class="shortcut-item"><kbd>Enter</kbd> Check answer</div>
+        <div class="shortcut-item"><kbd>?</kbd> Toggle this bar</div>
+      </div>
+    </aside>
+  </header>
+
+  <main id="main-content" class="main-shell">
+    <!-- Hidden shared native audio element for pitch-preserved playback -->
+    <audio id="audio-engine" preload="auto"></audio>
+
+    <!-- ===================== TAB 1: LISTEN & DECODE ===================== -->
+    <section id="panel-listen" class="tab-panel" role="tabpanel" aria-labelledby="tab-listen">
+      <div class="intro-strip">
+        <p class="intro-line">
+          Real lectures blur known words together. Listen blind at natural speed first, reveal only the support rung you need, then re-check blind at 1.0x.
+        </p>
+        <span id="offline-status" class="status-pill" aria-live="polite">Offline-ready</span>
+      </div>
+
+      <!-- Clip Selector Strip -->
+      <section class="clip-picker" aria-label="Choose a real-human listening clip">
+        <div id="clip-list" class="clip-grid" role="list"></div>
+      </section>
+
+      <!-- Active Clip Header & Pass Switch -->
+      <article class="workbench" aria-label="Listening workbench">
+        <header class="workbench-head">
+          <div class="clip-meta-col">
+            <div class="clip-kicker-row">
+              <span id="active-clip-category" class="meta-tag">STEM Mini-Lecture</span>
+              <span id="active-clip-wpm" class="meta-tag meta-tag-num">Natural 172 WPM</span>
+              <span id="active-clip-speaker" class="meta-speaker"></span>
+            </div>
+            <h2 id="active-clip-title" class="workbench-title">Loading clip...</h2>
+          </div>
+
+          <div class="pass-switch" role="group" aria-label="Diagnostic pass mode">
+            <button type="button" id="mode-first" class="seg-btn is-active" aria-pressed="true">
+              Pass 1: Blind Diagnostic
+            </button>
+            <button type="button" id="mode-recheck" class="seg-btn" aria-pressed="false">
+              Pass 2: Blind 1.0x Re-Check
+            </button>
+          </div>
+        </header>
+
+        <!-- Phrase Stepper -->
+        <div class="phrase-bar">
+          <button type="button" id="btn-prev-phrase" class="step-btn" aria-label="Previous phrase">
+            <span aria-hidden="true">←</span> Prev
+          </button>
+
+          <div class="phrase-progress">
+            <span id="phrase-counter" class="phrase-counter">Phrase 1 of 4</span>
+            <div id="phrase-dots" class="phrase-dots" role="group" aria-label="Jump to phrase"></div>
+          </div>
+
+          <button type="button" id="btn-next-phrase" class="step-btn" aria-label="Next phrase">
+            Next <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- Acoustic Waveform & Playback Deck -->
+        <div class="acoustic-deck">
+          <div id="waveform-wrap" class="waveform-wrap" role="img" aria-label="Clip audio waveform with active phrase highlighted">
+            <div id="waveform-bars" class="waveform-bars"></div>
+            <div id="waveform-region" class="waveform-region"></div>
+            <div id="waveform-playhead" class="waveform-playhead"></div>
+          </div>
+
+          <div class="deck-controls">
+            <button type="button" id="btn-play-phrase" class="primary-btn play-btn">
+              <span id="play-icon" aria-hidden="true">▶</span>
+              <span id="play-label">Play Phrase</span>
+              <kbd class="btn-kbd">Space</kbd>
+            </button>
+
+            <div class="speed-group" role="group" aria-label="Playback speed (pitch preserved)">
+              <button type="button" class="speed-btn is-active" data-rate="1" aria-pressed="true">1.0x</button>
+              <button type="button" class="speed-btn" data-rate="0.75" aria-pressed="false" title="Shortcut: S">0.75x</button>
+              <button type="button" class="speed-btn" data-rate="0.65" aria-pressed="false">0.65x</button>
+            </div>
+
+            <span id="phrase-time-range" class="time-readout">00:00.000 – 00:05.960</span>
+          </div>
+        </div>
+
+        <!-- 4-Rung Fading Scaffold Bar -->
+        <div class="rung-section" aria-label="4-rung fading support scaffold">
+          <div class="rung-header">
+            <ol class="rung-ladder" id="rung-ladder">
+              <li class="rung-step is-current" data-rung="1"><span class="rung-num">1</span> Blind 1.0x</li>
+              <li class="rung-step" data-rung="2"><span class="rung-num">2</span> Slow 0.75x</li>
+              <li class="rung-step" data-rung="3"><span class="rung-num">3</span> Sound-Shape Hint</li>
+              <li class="rung-step" data-rung="4"><span class="rung-num">4</span> X-Ray Reveal</li>
+            </ol>
+
+            <button type="button" id="btn-next-rung" class="secondary-btn rung-advance-btn">
+              <span>Need a hint? Rung 2</span>
+              <kbd class="btn-kbd">H</kbd>
+            </button>
+          </div>
+
+          <div id="recheck-banner" class="recheck-banner" hidden>
+            <strong>Blind 1.0x Re-Check active:</strong> Supports are hidden so you can measure what your ear now catches at full natural speed.
+          </div>
+
+          <!-- Rung 3 / Rung 4 Reveal Stage -->
+          <div id="scaffold-stage" class="scaffold-stage" hidden>
+            <!-- Populated dynamically with Sound-Shape Link-Map (Rung 3) or Full X-Ray + Hear the Link (Rung 4) -->
+          </div>
+        </div>
+
+        <!-- Response Area: Tap Word-Bank (Default) or Type Answer -->
+        <div class="response-section" aria-label="Your decoded phrase">
+          <div class="response-head">
+            <h3 class="section-subhead">What did you hear?</h3>
+            <div class="input-mode-toggle" role="group" aria-label="Response input method">
+              <button type="button" id="input-mode-bank" class="mini-seg is-active" aria-pressed="true">Tap Word-Bank</button>
+              <button type="button" id="input-mode-type" class="mini-seg" aria-pressed="false">Type Answer</button>
+            </div>
+          </div>
+
+          <!-- Tap Word-Bank Mode -->
+          <div id="bank-mode-wrap" class="bank-mode-wrap">
+            <div id="answer-tray" class="answer-tray" aria-label="Selected words in order" role="list">
+              <span class="tray-placeholder">Tap words below (or press keys 1–9) to build what you heard...</span>
+            </div>
+            <div class="tray-actions">
+              <button type="button" id="btn-undo-word" class="ghost-btn">Undo</button>
+              <button type="button" id="btn-clear-words" class="ghost-btn">Clear</button>
+            </div>
+            <div id="word-bank" class="word-bank" role="group" aria-label="Word bank options"></div>
+          </div>
+
+          <!-- Type Answer Mode -->
+          <div id="type-mode-wrap" class="type-mode-wrap" hidden>
+            <label for="type-answer-input" class="sr-only">Type the words you heard</label>
+            <textarea id="type-answer-input" class="text-input" rows="2" placeholder="Type what you heard (apostrophes and punctuation are optional)..." autocomplete="off" spellcheck="false"></textarea>
+          </div>
+
+          <div class="submit-row">
+            <button type="button" id="btn-check-answer" class="primary-btn">
+              Check Answer <kbd class="btn-kbd">Enter</kbd>
+            </button>
+            <button type="button" id="btn-try-again" class="secondary-btn" hidden>
+              Try Phrase Again
+            </button>
+          </div>
+
+          <!-- Instant Word-Level Diff Feedback -->
+          <div id="feedback-box" class="feedback-box" hidden aria-live="polite"></div>
+        </div>
+      </article>
+
+      <!-- Diagnostic Before / After Summary Card -->
+      <section id="diagnostic-card" class="diagnostic-card" aria-label="Before and after diagnostic summary">
+        <div class="diag-head">
+          <div>
+            <h3 class="diag-title">Before / After Listening Check</h3>
+            <p class="diag-desc">Compare your first blind 1.0x pass against your post-decode blind 1.0x re-check.</p>
+          </div>
+          <button type="button" id="btn-start-recheck" class="primary-btn">
+            Start Blind 1.0x Re-Check
+          </button>
+        </div>
+
+        <div class="diag-metrics">
+          <div class="diag-stat">
+            <span class="diag-label">Pass 1: Blind 1.0x</span>
+            <strong id="diag-first-val" class="diag-val">—</strong>
+            <div class="diag-bar-track"><div id="diag-first-bar" class="diag-bar diag-bar-before" style="width:0%"></div></div>
+            <span id="diag-first-sub" class="diag-sub">0 of 4 phrases checked</span>
+          </div>
+
+          <div class="diag-arrow" aria-hidden="true">→</div>
+
+          <div class="diag-stat">
+            <span class="diag-label">Pass 2: Post-Decode 1.0x</span>
+            <strong id="diag-recheck-val" class="diag-val">—</strong>
+            <div class="diag-bar-track"><div id="diag-recheck-bar" class="diag-bar diag-bar-after" style="width:0%"></div></div>
+            <span id="diag-recheck-sub" class="diag-sub">Complete decoding, then re-check blind</span>
+          </div>
+        </div>
+
+        <div id="diag-delta-note" class="diag-delta-note" hidden></div>
+      </section>
+    </section>
+
+    <!-- ===================== TAB 2: SPACED REVIEW ===================== -->
+    <section id="panel-review" class="tab-panel" role="tabpanel" aria-labelledby="tab-review" hidden>
+      <div class="panel-header-row">
+        <div>
+          <h2 class="panel-title">Spaced Re-Listening Loop</h2>
+          <p class="panel-desc">
+            Missed or scaffolded phrases return blind at natural 1.0x speed across <strong>Same-Night (+6h) → Day 3 → Day 7</strong> so your ear retains the sound pattern, not just text memory.
+          </p>
+        </div>
+
+        <button type="button" id="btn-demo-review" class="primary-btn">
+          Preview Due Review (Demo)
+        </button>
+      </div>
+
+      <!-- Stage Schedule Strip -->
+      <div class="stage-grid" id="review-stage-counts" aria-label="Spaced repetition schedule stages">
+        <div class="stage-box">
+          <span class="stage-name">Same-Night (+6h)</span>
+          <strong id="stage-count-0" class="stage-num">0</strong>
+        </div>
+        <div class="stage-box">
+          <span class="stage-name">Day 3 (+72h)</span>
+          <strong id="stage-count-1" class="stage-num">0</strong>
+        </div>
+        <div class="stage-box">
+          <span class="stage-name">Day 7 (+168h)</span>
+          <strong id="stage-count-2" class="stage-num">0</strong>
+        </div>
+        <div class="stage-box">
+          <span class="stage-name">Mastered</span>
+          <strong id="stage-count-3" class="stage-num">0</strong>
+        </div>
+      </div>
+
+      <!-- Active Review Card -->
+      <div id="review-session-card" class="workbench review-workbench" hidden>
+        <div class="review-top-row">
+          <div>
+            <span id="review-stage-pill" class="meta-tag">Same-Night (+6h)</span>
+            <span id="review-demo-tag" class="meta-tag meta-tag-demo" hidden>Demo Preview</span>
+            <h3 id="review-clip-name" class="workbench-title"></h3>
+          </div>
+          <button type="button" id="btn-exit-review" class="ghost-btn">Close Session</button>
+        </div>
+
+        <p class="review-prompt">Listen blind at 1.0x speed. Can your ear separate the linked words without hints?</p>
+
+        <div class="deck-controls">
+          <button type="button" id="btn-review-play" class="primary-btn">
+            <span aria-hidden="true">▶</span> Play Blind 1.0x
+          </button>
+          <button type="button" id="btn-review-hear-link" class="secondary-btn" hidden>
+            Hear the Link (0.75x → 1.0x)
+          </button>
+        </div>
+
+        <div class="review-input-wrap">
+          <label for="review-answer-input" class="field-label">Type what you heard (or tap Reveal X-Ray to self-check)</label>
+          <textarea id="review-answer-input" class="text-input" rows="2" placeholder="Type what you heard at 1.0x..." autocomplete="off" spellcheck="false"></textarea>
+          <div class="submit-row">
+            <button type="button" id="btn-review-check" class="primary-btn">Check &amp; Reveal X-Ray</button>
+          </div>
+        </div>
+
+        <div id="review-reveal-box" class="scaffold-stage" hidden></div>
+
+        <div id="review-grade-row" class="grade-row" hidden>
+          <button type="button" id="btn-grade-pass" class="primary-btn">
+            ✓ Caught it at 1.0x — Advance stage
+          </button>
+          <button type="button" id="btn-grade-retry" class="secondary-btn">
+            ↺ Still blurred — Keep in Same-Night (+6h)
+          </button>
+        </div>
+      </div>
+
+      <!-- Queue List -->
+      <section class="queue-section" aria-label="Queued phrases">
+        <div class="queue-head">
+          <h3 class="section-subhead">Your Local Review Deck</h3>
+          <div class="backup-controls">
+            <button type="button" id="btn-export-json" class="ghost-btn">Export Backup JSON</button>
+            <label class="ghost-btn file-btn-label" for="import-json-input">
+              Import Backup JSON
+              <input type="file" id="import-json-input" accept=".json,application/json" class="sr-only">
+            </label>
+          </div>
+        </div>
+        <div id="review-queue-list" class="queue-list"></div>
+      </section>
+    </section>
+
+    <!-- ===================== TAB 3: YOUR MATERIAL ===================== -->
+    <section id="panel-material" class="tab-panel" role="tabpanel" aria-labelledby="tab-material" hidden>
+      <!-- Section A: Paste-Any-Sentence X-Ray Sandbox -->
+      <article class="workbench material-card" aria-label="Paste-Any-Sentence X-Ray Sandbox">
+        <h2 class="panel-title">Paste-Any-Sentence X-Ray Sandbox</h2>
+        <p class="panel-desc">
+          Paste any English lecture sentence, podcast line, or textbook dialogue to inspect connected-speech reductions, weak forms, C→V linking arcs, and T/D elision 100% offline.
+        </p>
+
+        <div class="example-chips" role="group" aria-label="Quick sample sentences">
+          <button type="button" class="chip-btn" data-sample="You don't have to remember all of it.">“You don't have to remember all of it.”</button>
+          <button type="button" class="chip-btn" data-sample="Did you kind of want to find out what you're going to need for the lab?">“Did you kind of want to find out...”</button>
+          <button type="button" class="chip-btn" data-sample="We're going to look at a lot of different models and talk about what happened next.">“We're going to look at a lot of...”</button>
+        </div>
+
+        <label for="sandbox-input" class="field-label">English text to analyze offline</label>
+        <textarea id="sandbox-input" class="text-input" rows="3" placeholder="Paste or type any English sentence...">You don't have to remember all of it.</textarea>
+
+        <div class="sandbox-actions">
+          <button type="button" id="btn-sandbox-analyze" class="primary-btn">Run Offline X-Ray</button>
+          <button type="button" id="btn-sandbox-tts" class="secondary-btn">
+            Synthetic Speech Preview (Browser TTS)
+          </button>
+          <span class="tts-disclaimer">Optional synthetic browser voice — use real audio clips for true connected speech.</span>
+        </div>
+
+        <div id="sandbox-output" class="scaffold-stage"></div>
+      </article>
+
+      <!-- Section B: Import Local Audio + Transcript -->
+      <article class="workbench material-card" aria-label="Import local audio and transcript">
+        <h2 class="panel-title">Import Local Audio + Transcript</h2>
+        <p class="panel-desc">
+          Load your own lecture recording (<code>.mp3</code>, <code>.wav</code>, <code>.m4a</code>) and subtitle file (<code>.vtt</code> or <code>.srt</code>). Everything stays on your device — zero uploads, zero external servers.
+        </p>
+
+        <form id="import-form" class="import-form">
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="import-title" class="field-label">Clip title</label>
+              <input type="text" id="import-title" class="text-input" placeholder="e.g. Physics 101 Lecture Intro" required>
+            </div>
+
+            <div class="field-group">
+              <label for="import-audio-file" class="field-label">Audio file (.mp3, .wav, .m4a)</label>
+              <input type="file" id="import-audio-file" class="file-input" accept="audio/*,.mp3,.wav,.m4a,.ogg" required>
+            </div>
+
+            <div class="field-group">
+              <label for="import-sub-file" class="field-label">Subtitle file (.vtt or .srt)</label>
+              <input type="file" id="import-sub-file" class="file-input" accept=".vtt,.srt,text/vtt,text/plain">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="import-sub-text" class="field-label">Or paste WebVTT / SRT timestamps directly</label>
+            <textarea id="import-sub-text" class="text-input mono-input" rows="4" placeholder="WEBVTT&#10;&#10;00:00.000 --> 00:04.200&#10;Welcome back everyone, today we're going to talk about..."></textarea>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="primary-btn">Load into 4-Rung Player</button>
+            <span id="import-status" class="import-status" aria-live="polite"></span>
+          </div>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        <strong>Unblur</strong> runs 100% locally in your browser — zero accounts, zero paid APIs, zero remote calls.
+        Bundled audio: Public Domain U.S. Government works (NASA Johnson Space Center). Phonetic boundaries: Public Domain CMUdict.
+      </p>
+      <div class="legend-strip" aria-label="X-Ray symbol legend">
+        <span class="legend-item"><span class="lg-badge lg-red">≈</span> Fused reduction</span>
+        <span class="legend-item"><span class="lg-badge lg-link">‿</span> C→V link</span>
+        <span class="legend-item"><span class="lg-badge lg-elide">(t)</span> Elided stop</span>
+        <span class="legend-item"><span class="lg-badge lg-weak">·</span> Weak form</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
