@@ -6,7 +6,7 @@
  * works reliably across Chrome, Firefox, and Safari.
  */
 
-const CACHE_NAME = "unblur-cache-v1";
+const CACHE_NAME = "unblur-cache-v2";
 
 const PRECACHE_ASSETS = [
   "./",

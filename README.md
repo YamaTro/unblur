@@ -14,7 +14,7 @@ Unblur solves this with **zero paid APIs, zero backend, zero accounts, and zero 
    - **STEM Mini-Lecture** (*How NASA Uses AI & Transformer Models*, Kevin Murphy, ~172 WPM, 4 phrases)
    - **University & Study Advice** (*Curiosity First: How to Study Without Burnout*, Jonny Kim, ~163 WPM, 6 phrases)
    - **Academic Announcement** (*Science Portal & Podcast Resource Announcement*, Nilufar Ramji, ~170 WPM, 4 phrases)
-   - Hand-verified millisecond `.vtt` phrase boundaries and 44.1 kHz mono MP3 encoding. See [`SOURCES.md`](SOURCES.md) for full license provenance.
+   - Millisecond `.vtt` phrase boundaries checked with `ffmpeg silencedetect` and 44.1 kHz mono MP3 encoding. See [`SOURCES.md`](SOURCES.md) for full license provenance.
 2. **Deterministic Offline Connected-Speech X-Ray Engine (`js/xray.js`):**
    - 247 curated reductions, yod coalescences, and weak forms (`data/reductions.json`) paired with a 5,000-word phonetic boundary table compiled from Public Domain CMUdict (`data/phonetic-flags.json`) plus a spelling fallback.
    - Detects multi-word reductions (`≈`), consonant-to-vowel linking (`‿`), consonant-cluster T/D elision (`(t)` / `(d)`), and weak forms (`·`) on **any** English text offline, coded with both color and symbols/patterns (never color alone).
@@ -44,7 +44,7 @@ python3 -m http.server 8080
 
 Then open **http://127.0.0.1:8080/** in any modern browser.
 
-After the first visit, the Service Worker precaches all 24 runtime assets (HTML, CSS, JS, JSON, WOFF2 fonts, SVG/PNG icons, MP3s, and VTTs). You can enable airplane mode or stop the local server and reload — Unblur continues running fully offline.
+After the first visit, the Service Worker precaches all 23 runtime files (24 precached Service Worker entries including `./`: HTML, CSS, JS, JSON, WOFF2 fonts, SVG/PNG icons, MP3s, and VTTs). You can enable airplane mode or stop the local server and reload — Unblur continues running fully offline.
 
 ---
 
@@ -63,7 +63,7 @@ After the first visit, the Service Worker precaches all 24 runtime assets (HTML,
 
 ## Rebuilding Phonetic Data (Optional)
 
-The shipped `data/phonetic-flags.json` and `data/clips.json` are already compiled. To regenerate them from CMUdict and the bundled MP3s:
+The shipped `data/phonetic-flags.json` and `data/clips.json` are already compiled. To regenerate them from CMUdict (`cmudict.dict`) and `google-10000-english-usa.txt` (`freq10k.txt`), place both files in `./data-src` (or pass `--src-dir` / set `UNBLUR_SRC_DIR`) and run:
 
 ```bash
 python3 scripts/build-phonetic-data.py

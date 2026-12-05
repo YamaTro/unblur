@@ -196,13 +196,18 @@
           <!-- Tap Word-Bank Mode -->
           <div id="bank-mode-wrap" class="bank-mode-wrap">
             <div id="answer-tray" class="answer-tray" aria-label="Selected words in order" role="list">
-              <span class="tray-placeholder">Tap words below (or press keys 1–9) to build what you heard...</span>
+              <span class="tray-placeholder">Press Play (Space) to listen blind first, then tap words (or press 1–9)...</span>
             </div>
             <div class="tray-actions">
               <button type="button" id="btn-undo-word" class="ghost-btn">Undo</button>
               <button type="button" id="btn-clear-words" class="ghost-btn">Clear</button>
             </div>
-            <div id="word-bank" class="word-bank" role="group" aria-label="Word bank options"></div>
+            <div id="word-bank-gate" class="word-bank-gate">
+              <button type="button" id="btn-reveal-bank" class="secondary-btn word-bank-gate-btn">
+                Listen first, or tap to show Word Bank
+              </button>
+            </div>
+            <div id="word-bank" class="word-bank" role="group" aria-label="Word bank options" hidden></div>
           </div>
 
           <!-- Type Answer Mode -->
