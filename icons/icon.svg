@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Unblur acoustic lens icon">
+  <rect width="128" height="128" rx="26" fill="#0F172A"/>
+  <rect x="8" y="8" width="112" height="112" rx="20" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <!-- Left: blurred acoustic bars -->
+  <rect x="24" y="48" width="7" height="32" rx="3.5" fill="#64748B" opacity="0.55"/>
+  <rect x="36" y="34" width="7" height="60" rx="3.5" fill="#94A3B8" opacity="0.72"/>
+  <rect x="48" y="42" width="7" height="44" rx="3.5" fill="#CBD5E1" opacity="0.88"/>
+  <!-- Center optical focus divider -->
+  <line x1="64" y1="22" x2="64" y2="106" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <!-- Right: sharp focused linking arc + crisp bars -->
+  <rect x="73" y="38" width="8" height="52" rx="4" fill="#38BDF8"/>
+  <rect x="86" y="28" width="8" height="72" rx="4" fill="#2DD4BF"/>
+  <rect x="99" y="44" width="8" height="40" rx="4" fill="#38BDF8"/>
+  <path d="M76 96 Q90 110 104 96" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round"/>
+</svg>
