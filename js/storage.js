@@ -2,7 +2,7 @@
  * Local-first storage for Unblur (localStorage + optional JSON export/import).
  * Zero accounts, zero backend, zero cloud sync.
  *
- * Implements the builder's real Same-Night (+6h) -> Day 3 (+72h) -> Day 7 (+168h)
+ * Implements a Same-Night (+6h) -> Day 3 (+72h) -> Day 7 (+168h)
  * spaced re-listening loop and per-clip before/after diagnostic tracking.
  */
 

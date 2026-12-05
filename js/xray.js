@@ -265,18 +265,47 @@ export class XRayEngine {
         // Consonant-cluster T/D elision before a following consonant
         const droppedChar = lastTok.core.slice(-1);
         const elisionId = `elide-${s}`;
+        let writtenStem = lastTok.core.slice(0, -1);
+        let writtenDrop = droppedChar;
+        let spokenStem = writtenStem;
+
+        // Handle silent-'e' past-tense -ed forms (e.g. called -> call, ingrained -> ingrain, learned -> learn)
+        // endsClusterTD already guarantees a consonant phoneme precedes /d/ or /t/.
+        if (lastTok.core.length > 3 && /[bcdfghjklmnpqrstvwxz]ed$/i.test(lastTok.core)) {
+          const withoutD = lastTok.core.slice(0, -1);
+          if (!this.phoneticMap.has(withoutD.toLowerCase())) {
+            const withoutED = lastTok.core.slice(0, -2);
+            const doubledMatch = withoutED.match(/([bcdfgmnprt])\1$/i);
+            if (
+              doubledMatch &&
+              withoutED.length > 2 &&
+              this.phoneticMap.has(withoutED.slice(0, -1).toLowerCase())
+            ) {
+              writtenStem = withoutED.slice(0, -1);
+              writtenDrop = lastTok.core.slice(writtenStem.length);
+              spokenStem = writtenStem;
+            } else {
+              writtenStem = withoutED;
+              writtenDrop = lastTok.core.slice(-2);
+              spokenStem = withoutED;
+            }
+          }
+        }
+
         cur.elision = {
           id: elisionId,
           char: droppedChar,
-          stem: lastTok.core.slice(0, -1),
+          stem: writtenStem,
+          droppedText: writtenDrop,
+          spokenStem,
           nextWord: nextTok.core,
           note: `Final "${droppedChar}" in "${lastTok.core}" sits between consonants before "${nextTok.core}" and often softens or drops.`
         };
         features.push({
           id: elisionId,
           type: "elision",
-          written: `${cur.elision.stem}(${droppedChar}) ${nextTok.core}`,
-          spoken: `${cur.elision.stem} ${nextTok.core}`,
+          written: `${cur.elision.stem}(${cur.elision.droppedText}) ${nextTok.core}`,
+          spoken: `${cur.elision.spokenStem} ${nextTok.core}`,
           note: cur.elision.note
         });
       }
@@ -374,9 +403,10 @@ export class XRayEngine {
           `</span>${lastTrail}</span>`
         );
       } else if (span.elision) {
+        const dropDisplay = span.elision.droppedText || span.elision.char;
         parts.push(
           `<span class="xr-cluster">${firstLead}<span class="xr-token xr-elision" tabindex="0" data-feature-id="${span.elision.id}" title="${escapeHtml(span.elision.note)}">` +
-            `<span class="xr-written">${escapeHtml(span.elision.stem)}<span class="xr-dropped">(${escapeHtml(span.elision.char)})</span></span>` +
+            `<span class="xr-written">${escapeHtml(span.elision.stem)}<span class="xr-dropped">(${escapeHtml(dropDisplay)})</span></span>` +
             `<span class="xr-cue"><span class="xr-ico" aria-hidden="true">⊘</span>drop ${escapeHtml(span.elision.char)}</span>` +
           `</span>${lastTrail}</span>`
         );

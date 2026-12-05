@@ -19,6 +19,7 @@ const appState = {
   passMode: "first", // 'first' | 'recheck'
   currentRung: 1, // 1..4
   wordBank: [],
+  wordBankRevealed: false,
   selectedChipIds: [],
   checkedThisPhrase: false,
   // Review session state
@@ -134,8 +135,30 @@ function bindHeaderAndTabs() {
     toggleShortcutsPanel();
   });
 
-  $$(".nav-tab").forEach((tab) => {
+  const tabs = $$(".nav-tab");
+  tabs.forEach((tab, idx) => {
     tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        const nextTab = tabs[(idx + 1) % tabs.length];
+        nextTab.focus();
+        switchTab(nextTab.dataset.tab);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        const prevTab = tabs[(idx - 1 + tabs.length) % tabs.length];
+        prevTab.focus();
+        switchTab(prevTab.dataset.tab);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        tabs[0].focus();
+        switchTab(tabs[0].dataset.tab);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        tabs[tabs.length - 1].focus();
+        switchTab(tabs[tabs.length - 1].dataset.tab);
+      }
+    });
   });
 
   window.addEventListener("online", updateOfflinePill);
@@ -292,6 +315,7 @@ function loadPhrase(idx) {
 
   // Reset input & feedback
   appState.wordBank = buildWordBank(phrase.text, appState.phraseIdx + 1);
+  appState.wordBankRevealed = false;
   $("#type-answer-input").value = "";
   $("#feedback-box").hidden = true;
   $("#feedback-box").innerHTML = "";
@@ -436,6 +460,9 @@ function playCurrentPhrase() {
   const clip = getActiveClip();
   player.loadSource(clip.audio);
   player.playRange(phrase.start, phrase.end, appState.passMode === "recheck" ? 1.0 : player.rate);
+  if (!appState.wordBankRevealed) {
+    revealWordBank(false);
+  }
 }
 
 /* =========================================================================
@@ -606,9 +633,28 @@ function setInputMode(mode, persist = true) {
   }
 }
 
+function revealWordBank(focusFirst = false) {
+  if (appState.wordBankRevealed) return;
+  appState.wordBankRevealed = true;
+  renderWordBank();
+  renderAnswerTray();
+  if (focusFirst) {
+    const firstChip = $("#word-bank .bank-chip:not(:disabled)");
+    if (firstChip) firstChip.focus();
+  }
+  announce("Word Bank revealed. Tap words or press keys 1 through 9.");
+}
+
 function renderWordBank() {
+  const gateEl = $("#word-bank-gate");
   const bankEl = $("#word-bank");
+  const isRevealed = appState.wordBankRevealed;
+
+  if (gateEl) gateEl.hidden = isRevealed;
+  bankEl.hidden = !isRevealed;
   bankEl.innerHTML = "";
+  if (!isRevealed) return;
+
   const used = new Set(appState.selectedChipIds);
 
   // Number the first 9 available chips for keyboard 1-9 access
@@ -636,7 +682,10 @@ function renderAnswerTray() {
   const tray = $("#answer-tray");
   tray.innerHTML = "";
   if (!appState.selectedChipIds.length) {
-    tray.innerHTML = `<span class="tray-placeholder">Tap words below (or press keys 1–9) to build what you heard...</span>`;
+    const msg = appState.wordBankRevealed
+      ? "Tap words below (or press keys 1–9) to build what you heard..."
+      : "Press Play (Space) to listen blind first, then tap words (or press 1–9)...";
+    tray.innerHTML = `<span class="tray-placeholder">${msg}</span>`;
     return;
   }
   const byId = new Map(appState.wordBank.map((w) => [w.id, w]));
@@ -837,6 +886,8 @@ function bindListenControls() {
     renderAnswerTray();
     renderWordBank();
   });
+
+  $("#btn-reveal-bank").addEventListener("click", () => revealWordBank(true));
 
   $("#btn-check-answer").addEventListener("click", checkCurrentAnswer);
   $("#btn-try-again").addEventListener("click", () => {
@@ -1220,12 +1271,18 @@ function bindKeyboardShortcuts() {
       e.preventDefault();
       advanceRung();
     } else if (e.key === "ArrowLeft") {
+      if (document.activeElement?.getAttribute("role") === "tab") return;
       e.preventDefault();
       if (appState.phraseIdx > 0) loadPhrase(appState.phraseIdx - 1);
     } else if (e.key === "ArrowRight") {
+      if (document.activeElement?.getAttribute("role") === "tab") return;
       e.preventDefault();
       if (appState.phraseIdx < getActiveCues().length - 1) loadPhrase(appState.phraseIdx + 1);
-    } else if (/^[1-9]$/.test(e.key) && (store.getPrefs().inputMode || "bank") === "bank") {
+    } else if (
+      /^[1-9]$/.test(e.key) &&
+      (store.getPrefs().inputMode || "bank") === "bank" &&
+      appState.wordBankRevealed
+    ) {
       const chipBtn = $(`#word-bank .bank-chip[data-shortcut="${e.key}"]`);
       if (chipBtn && !chipBtn.disabled) {
         e.preventDefault();
