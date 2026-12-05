@@ -13,6 +13,7 @@ Build-time data compiler for Unblur.
    MP3 clip and writes data/clips.json.
 """
 
+import argparse
 import json
 import math
 import os
@@ -27,7 +28,34 @@ VOWELS = {
 }
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRATCH = "/home/hatch/.gemini/antigravity-cli/brain/fe5dfa23-814e-41c1-a4d7-6a1f44d0a350/scratch"
+DEFAULT_SRC_DIR = os.path.join(ROOT, "data-src")
+
+# Filter out explicit, adult, profane, and pharmaceutical-spam terms that appear
+# in the web-scraped google-10000-english-usa.txt list so the classroom lookup
+# table stays clean while still covering 5,000 high-frequency English words.
+EXPLICIT_BLOCKLIST = {
+    "adipex", "ambien", "anal", "ass", "asshole", "assholes", "babe", "babes",
+    "bastard", "bdsm", "bestiality", "bitch", "bitches", "blowjob", "blowjobs",
+    "bondage", "boob", "boobs", "booty", "brothel", "bukkake", "bullshit",
+    "busty", "butt", "camgirl", "cialis", "clit", "clitoris", "cock", "cocks",
+    "cum", "cumshot", "cumshots", "cunt", "dick", "dicke", "dicks", "dildo",
+    "dildos", "ejaculation", "erotic", "erotica", "escort", "escorts",
+    "faggot", "fetish", "fioricet", "fisting", "fuck", "fucked", "fucker",
+    "fucking", "gangbang", "handjob", "hardcore", "hentai", "hooker", "horny",
+    "hustler", "hydrocodone", "incest", "kinky", "levitra", "lingerie",
+    "lolita", "masturbate", "masturbation", "milf", "milfs", "motherfucker",
+    "naked", "naughty", "nigger", "nipple", "nipples", "nude", "nudes",
+    "orgasm", "orgasms", "orgy", "orgies", "oxycodone", "panties", "pee",
+    "penis", "phentermine", "pimp", "piss", "pissing", "playboy", "porn",
+    "porno", "pornos", "pornography", "prostitute", "prostitution", "pussy",
+    "rape", "raped", "rapist", "retard", "retarded", "rimjob", "scrotum",
+    "sexcam", "sexo", "sexy", "shemale", "shemales", "shit", "shitting",
+    "slut", "sluts", "sodomy", "softcore", "spanking", "sperm", "stripper",
+    "strippers", "testicle", "testicles", "thong", "thongs", "tits", "titten",
+    "titty", "titties", "topless", "tramadol", "tranny", "trannies", "ultram",
+    "upskirt", "upskirts", "vagina", "valium", "viagra", "vicodin", "voyeur",
+    "voyeurism", "whore", "whores", "xanax", "xxx", "zoophilia"
+}
 
 EXTRA_WORDS = [
     "you're", "we're", "they're", "it's", "that's", "what's", "there's",
@@ -85,22 +113,42 @@ def compute_flags(phones):
     return flags
 
 
-def build_phonetic_flags():
-    cmu = load_cmudict(os.path.join(SCRATCH, "cmudict.dict"))
+def build_phonetic_flags(src_dir):
+    cmu_path = os.path.join(src_dir, "cmudict.dict")
+    freq_path = os.path.join(src_dir, "freq10k.txt")
+    missing = [p for p in (cmu_path, freq_path) if not os.path.isfile(p)]
+    if missing:
+        missing_names = ", ".join(os.path.basename(p) for p in missing)
+        print(
+            f"Error: Missing build-time source file(s) in {src_dir}: {missing_names}\n"
+            "\n"
+            "To rebuild data/phonetic-flags.json, place both files in ./data-src\n"
+            "(or pass --src-dir <dir> / set UNBLUR_SRC_DIR=<dir>):\n"
+            "  1. cmudict.dict — from https://github.com/cmusphinx/cmudict\n"
+            "  2. freq10k.txt  — google-10000-english-usa.txt from "
+            "https://github.com/first20hours/google-10000-english\n"
+            "\n"
+            "Note: Pre-compiled data/phonetic-flags.json is already shipped in data/;\n"
+            "you do not need to run this script to use Unblur.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    cmu = load_cmudict(cmu_path)
     selected = []
     seen = set()
 
     # Prioritize explicit contractions / irregulars / clip vocabulary first
     for w in EXTRA_WORDS:
-        if w in cmu and w not in seen:
+        if w in cmu and w not in seen and w not in EXPLICIT_BLOCKLIST:
             seen.add(w)
             selected.append(w)
 
-    # Fill up to 5,000 words from English frequency list
-    with open(os.path.join(SCRATCH, "freq10k.txt"), "r", encoding="utf-8") as f:
+    # Fill up to 5,000 clean words from English frequency list
+    with open(freq_path, "r", encoding="utf-8") as f:
         for line in f:
             w = line.strip().lower()
-            if not w or w in seen:
+            if not w or w in seen or w in EXPLICIT_BLOCKLIST:
                 continue
             if w in cmu:
                 seen.add(w)
@@ -223,6 +271,31 @@ def build_clips_manifest():
     print(f"Wrote {out_path}: {len(clips)} clips, {os.path.getsize(out_path)/1024:.1f} KB")
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description=(
+            "Build-time compiler for Unblur: generates data/phonetic-flags.json "
+            "from CMUdict + freq10k.txt and data/clips.json from bundled MP3s."
+        )
+    )
+    parser.add_argument(
+        "--src-dir",
+        default=os.environ.get("UNBLUR_SRC_DIR", DEFAULT_SRC_DIR),
+        help=(
+            "Directory containing cmudict.dict and freq10k.txt "
+            "(default: $UNBLUR_SRC_DIR or ./data-src)."
+        ),
+    )
+    parser.add_argument(
+        "--clips-only",
+        action="store_true",
+        help="Only regenerate data/clips.json waveform peaks from bundled audio/ MP3s.",
+    )
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    build_phonetic_flags()
+    args = parse_args()
+    if not args.clips_only:
+        build_phonetic_flags(os.path.abspath(args.src_dir))
     build_clips_manifest()
