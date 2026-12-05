@@ -65,10 +65,11 @@ async function init() {
   bindReviewControls();
   bindMaterialControls();
   bindKeyboardShortcuts();
+  bindFirstGestureAudioPrime();
   registerServiceWorker();
 
   try {
-    await engine.load("data");
+    const engineReady = engine.load("data");
     const clipsRes = await fetch("data/clips.json");
     const clipsJson = await clipsRes.json();
     appState.clips = clipsJson.clips || [];
@@ -87,6 +88,7 @@ async function init() {
       selectClip(appState.clips[0].id);
     }
     updateReviewDashboard();
+    await engineReady;
     runSandboxAnalysis();
     announce("Unblur loaded and ready offline.");
   } catch (err) {
@@ -317,8 +319,10 @@ function loadPhrase(idx) {
   appState.wordBank = buildWordBank(phrase.text, appState.phraseIdx + 1);
   appState.wordBankRevealed = false;
   $("#type-answer-input").value = "";
-  $("#feedback-box").hidden = true;
-  $("#feedback-box").innerHTML = "";
+  const fb = $("#feedback-box");
+  delete fb.dataset.playbackError;
+  fb.hidden = true;
+  fb.innerHTML = "";
   $("#btn-try-again").hidden = true;
 
   renderPhraseDots();
@@ -403,12 +407,71 @@ function highlightWaveformPhrase() {
   });
 }
 
+function bindFirstGestureAudioPrime() {
+  const onFirstPointerDown = () => {
+    const activeClip = getActiveClip();
+    if (!activeClip) return;
+    document.removeEventListener("pointerdown", onFirstPointerDown, true);
+    player.loadSource(activeClip.audio);
+  };
+  document.addEventListener("pointerdown", onFirstPointerDown, true);
+}
+
+function showPlaybackNotice(msg) {
+  const fb = $("#feedback-box");
+  if (fb) {
+    fb.hidden = false;
+    fb.dataset.playbackError = "true";
+    fb.innerHTML = `
+      <div class="feedback-head">
+        <span class="score-pill is-needs-work">Playback notice</span>
+      </div>
+      <p class="queue-notice">${escapeHtml(msg)}</p>
+    `;
+  }
+  if (appState.activeTab === "review") {
+    const card = $("#review-session-card");
+    if (card && !card.hidden) {
+      let notice = $("#review-playback-notice");
+      if (!notice) {
+        notice = document.createElement("p");
+        notice.id = "review-playback-notice";
+        notice.className = "queue-notice";
+        const deck = card.querySelector(".deck-controls");
+        if (deck) deck.insertAdjacentElement("afterend", notice);
+      }
+      notice.hidden = false;
+      notice.textContent = msg;
+    }
+  }
+}
+
+function clearPlaybackNotice() {
+  const fb = $("#feedback-box");
+  if (fb && fb.dataset.playbackError === "true") {
+    delete fb.dataset.playbackError;
+    fb.hidden = true;
+    fb.innerHTML = "";
+  }
+  const revNotice = $("#review-playback-notice");
+  if (revNotice) {
+    revNotice.hidden = true;
+    revNotice.textContent = "";
+  }
+}
+
 function bindPlayerEvents() {
   player.on("state", (st) => {
+    if (st.isPlaying) {
+      clearPlaybackNotice();
+    }
     const playBtnLabel = $("#play-label");
     const playIcon = $("#play-icon");
     if (appState.activeTab === "listen") {
-      if (st.chainMode === "hear-link-slow") {
+      if (st.isLoading) {
+        playBtnLabel.textContent = "Loading…";
+        playIcon.textContent = "…";
+      } else if (st.chainMode === "hear-link-slow") {
         playBtnLabel.textContent = "Playing 0.75x...";
         playIcon.textContent = "■";
       } else if (st.chainMode === "hear-link-gap") {
@@ -424,6 +487,15 @@ function bindPlayerEvents() {
         playBtnLabel.textContent = "Play Phrase";
         playIcon.textContent = "▶";
       }
+    } else if (appState.activeTab === "review") {
+      const revPlayBtn = $("#btn-review-play");
+      if (revPlayBtn) {
+        if (st.isLoading) {
+          revPlayBtn.innerHTML = `<span aria-hidden="true">…</span> Loading…`;
+        } else {
+          revPlayBtn.innerHTML = `<span aria-hidden="true">▶</span> Play Blind 1.0x`;
+        }
+      }
     }
   });
 
@@ -436,7 +508,15 @@ function bindPlayerEvents() {
     $("#waveform-playhead").style.left = `${pct}%`;
   });
 
-  player.on("error", (msg) => {
+  player.on("error", (msg, meta) => {
+    if (meta && meta.code === "hear-link-chain-blocked") {
+      $$(".speed-btn").forEach((b) => {
+        const match = parseFloat(b.dataset.rate) === 1.0;
+        b.classList.toggle("is-active", match);
+        b.setAttribute("aria-pressed", String(match));
+      });
+    }
+    showPlaybackNotice(msg);
     announce(msg);
   });
 }
@@ -452,8 +532,14 @@ function setPlaybackSpeed(rate) {
 
 function playCurrentPhrase() {
   const phrase = getActivePhrase();
-  if (!phrase) return;
-  if (player.isPlaying) {
+  if (!phrase) {
+    const msg = "Clip is still loading — tap Play again in a moment.";
+    showPlaybackNotice(msg);
+    announce(msg);
+    return;
+  }
+  if (player.isPending) return;
+  if (player.isPlaying || player.chainTimer) {
     player.stop();
     return;
   }
@@ -547,6 +633,7 @@ function renderRungState() {
     const hearBtn = $("#btn-hear-the-link");
     if (hearBtn) {
       hearBtn.addEventListener("click", () => {
+        if (player.isPending) return;
         player.loadSource(getActiveClip().audio);
         player.hearTheLink(phrase.start, phrase.end);
         announce("Playing Hear the Link: 0.75x slow followed immediately by 1.0x natural speed.");
@@ -751,6 +838,7 @@ function checkCurrentAnswer() {
 
   // Render accessible word-level diff (color + icon + border style)
   const fb = $("#feedback-box");
+  delete fb.dataset.playbackError;
   fb.hidden = false;
   const isClear = diff.percent >= 85;
   const queued = diff.percent < 90 || (appState.passMode === "first" && appState.currentRung > 1);
@@ -992,6 +1080,7 @@ function loadReviewItem(item) {
   $("#review-reveal-box").innerHTML = "";
   $("#review-grade-row").hidden = true;
   $("#btn-review-hear-link").hidden = true;
+  clearPlaybackNotice();
 
   player.loadSource(item.audioSrc);
   announce(`Review session opened for ${item.clipTitle}, phrase ${item.phraseIdx + 1}.`);
@@ -1017,14 +1106,14 @@ function bindReviewControls() {
 
   $("#btn-review-play").addEventListener("click", () => {
     const item = appState.activeReviewItem;
-    if (!item) return;
+    if (!item || player.isPending) return;
     player.loadSource(item.audioSrc);
     player.playRange(item.start, item.end, 1.0);
   });
 
   $("#btn-review-hear-link").addEventListener("click", () => {
     const item = appState.activeReviewItem;
-    if (!item) return;
+    if (!item || player.isPending) return;
     player.loadSource(item.audioSrc);
     player.hearTheLink(item.start, item.end);
   });

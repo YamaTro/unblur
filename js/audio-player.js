@@ -14,10 +14,16 @@ export class PhraseAudioPlayer {
     this.activeStart = 0;
     this.activeEnd = 0;
     this.isPlaying = false;
+    this.isPending = false;
+    this.isLoading = false;
     this.rafId = null;
     this.chainTimer = null;
-    this.chainMode = null; // null | 'hear-link-slow' | 'hear-link-fast'
+    this.loadingTimer = null;
+    this.chainMode = null; // null | 'hear-link-slow' | 'hear-link-gap' | 'hear-link-fast'
     this.currentSrc = "";
+    this.playToken = 0;
+    this.seekPending = false;
+    this.pendingMetadataHandler = null;
     this.listeners = {
       state: [],
       progress: [],
@@ -26,17 +32,26 @@ export class PhraseAudioPlayer {
 
     this.applyPitchPreservation();
 
-    this.audio.addEventListener("ended", () => this.handleStop());
+    this.audio.addEventListener("ended", () => {
+      if (this.isPlaying) this.handleStop();
+    });
     this.audio.addEventListener("pause", () => {
-      if (!this.chainTimer) {
+      if (!this.chainTimer && !this.isPending) {
         this.isPlaying = false;
         this.cancelLoop();
         this.emit("state", this.getState());
       }
     });
     this.audio.addEventListener("error", () => {
+      this.playToken += 1;
       this.isPlaying = false;
+      this.isPending = false;
+      this.isLoading = false;
+      this.chainMode = null;
       this.cancelLoop();
+      this.clearLoadingTimer();
+      this.clearPendingSeek();
+      this.emit("state", this.getState());
       this.emit("error", "Could not load audio file. Check that the file is readable offline.");
     });
   }
@@ -51,13 +66,15 @@ export class PhraseAudioPlayer {
     if (this.listeners[event]) this.listeners[event].push(fn);
   }
 
-  emit(event, payload) {
-    for (const fn of this.listeners[event] || []) fn(payload);
+  emit(event, payload, meta) {
+    for (const fn of this.listeners[event] || []) fn(payload, meta);
   }
 
   getState() {
     return {
       isPlaying: this.isPlaying,
+      isPending: this.isPending,
+      isLoading: this.isLoading,
       rate: this.rate,
       chainMode: this.chainMode,
       currentTime: this.audio.currentTime || 0,
@@ -66,7 +83,20 @@ export class PhraseAudioPlayer {
   }
 
   loadSource(src) {
-    if (this.currentSrc === src) return;
+    if (this.currentSrc === src) {
+      // If a mobile browser deferred preload until a user gesture, trigger load now
+      // without interrupting active playback, a pending play, or an in-flight download.
+      if (
+        this.audio.readyState < 1 &&
+        !this.isPlaying &&
+        !this.isPending &&
+        this.audio.networkState !== this.audio.NETWORK_LOADING
+      ) {
+        this.audio.preload = "auto";
+        this.audio.load();
+      }
+      return;
+    }
     this.stop();
     this.currentSrc = src;
     this.audio.src = src;
@@ -92,10 +122,30 @@ export class PhraseAudioPlayer {
     }
   }
 
+  clearLoadingTimer() {
+    if (this.loadingTimer !== null) {
+      clearTimeout(this.loadingTimer);
+      this.loadingTimer = null;
+    }
+  }
+
+  clearPendingSeek() {
+    if (this.pendingMetadataHandler) {
+      this.audio.removeEventListener("loadedmetadata", this.pendingMetadataHandler);
+      this.pendingMetadataHandler = null;
+    }
+    this.seekPending = false;
+  }
+
   stop() {
+    this.playToken += 1;
     this.cancelLoop();
+    this.clearLoadingTimer();
+    this.clearPendingSeek();
     this.chainMode = null;
     this.isPlaying = false;
+    this.isPending = false;
+    this.isLoading = false;
     try {
       this.audio.pause();
     } catch {
@@ -124,45 +174,116 @@ export class PhraseAudioPlayer {
     this.emit("state", this.getState());
   }
 
-  async playRange(start, end, rateOverride = null, chainMode = null) {
+  playRange(start, end, rateOverride = null, chainMode = null) {
+    const token = ++this.playToken;
     this.cancelLoop();
+    this.clearLoadingTimer();
+    this.clearPendingSeek();
+
     this.activeStart = Math.max(0, start);
     this.activeEnd = Math.max(this.activeStart + 0.1, end);
     this.chainMode = chainMode;
+    this.isPlaying = false;
+    this.isPending = true;
+    this.isLoading = false;
 
     const targetRate = rateOverride !== null ? rateOverride : this.rate;
     this.applyPitchPreservation();
     this.audio.playbackRate = targetRate;
 
-    // Seek cleanly to exact phrase start (wait for metadata if needed)
-    if (this.audio.readyState < 1) {
-      await new Promise((resolve) => {
-        const done = () => {
-          this.audio.removeEventListener("loadedmetadata", done);
-          resolve();
-        };
-        this.audio.addEventListener("loadedmetadata", done, { once: true });
-        setTimeout(done, 1500);
-      });
+    const applyPendingSeek = () => {
+      if (token !== this.playToken) return;
+      this.clearPendingSeek();
+      this.applyPitchPreservation();
+      this.audio.playbackRate = targetRate;
+      try {
+        if (this.activeStart > 0 || Math.abs(this.audio.currentTime - this.activeStart) > 0.05) {
+          this.audio.currentTime = this.activeStart;
+        }
+      } catch {
+        // Ignore if media is not yet seekable
+      }
+    };
+
+    if (this.audio.readyState >= 1) {
+      this.seekPending = false;
+      try {
+        this.audio.currentTime = this.activeStart;
+      } catch {
+        // Ignore
+      }
+    } else {
+      this.seekPending = true;
+      this.pendingMetadataHandler = applyPendingSeek;
+      this.audio.addEventListener("loadedmetadata", applyPendingSeek, { once: true });
     }
 
+    // Surface a visible loading label if playback takes > 300ms to begin
+    this.loadingTimer = setTimeout(() => {
+      this.loadingTimer = null;
+      if (token !== this.playToken || !this.isPending) return;
+      this.isLoading = true;
+      this.emit("state", this.getState());
+    }, 300);
+
+    // Call audio.play() synchronously inside the user-gesture call stack
+    let playPromise;
     try {
-      this.audio.currentTime = this.activeStart;
-    } catch {
-      // Some browsers reject currentTime before readyState >= 1
+      playPromise = this.audio.play();
+    } catch (err) {
+      playPromise = Promise.reject(err);
     }
 
-    try {
-      await this.audio.play();
+    const onPlayResolved = () => {
+      if (token !== this.playToken) return;
+      this.isPending = false;
+      this.clearLoadingTimer();
+      this.isLoading = false;
+      if (this.seekPending && this.audio.readyState >= 1) {
+        applyPendingSeek();
+      }
+      this.applyPitchPreservation();
+      this.audio.playbackRate = targetRate;
       this.isPlaying = true;
       this.emit("state", this.getState());
       this.startBoundaryWatch();
-    } catch (err) {
+    };
+
+    const onPlayRejected = (err) => {
+      if (token !== this.playToken) return;
+      this.isPending = false;
+      this.clearLoadingTimer();
+      this.isLoading = false;
+      this.clearPendingSeek();
       this.isPlaying = false;
+      const failedChain = this.chainMode;
       this.chainMode = null;
-      this.emit("state", this.getState());
-      this.emit("error", "Playback requires a direct click or key press.");
+
+      if (failedChain === "hear-link-fast") {
+        // Leave player state ready so tapping Play replays the same phrase at 1.0x
+        this.rate = 1.0;
+        this.applyPitchPreservation();
+        this.audio.playbackRate = 1.0;
+        this.emit("state", this.getState());
+        this.emit("error", "Tap Play to hear it at natural speed", {
+          code: "hear-link-chain-blocked",
+          err
+        });
+      } else {
+        this.emit("state", this.getState());
+        this.emit("error", "Playback requires a direct click or key press.", {
+          code: "play-rejected",
+          err
+        });
+      }
+    };
+
+    if (playPromise && typeof playPromise.then === "function") {
+      return playPromise.then(onPlayResolved, onPlayRejected);
     }
+
+    onPlayResolved();
+    return Promise.resolve();
   }
 
   /**
@@ -178,6 +299,22 @@ export class PhraseAudioPlayer {
     const tick = () => {
       if (!this.isPlaying) return;
       const now = this.audio.currentTime;
+      // Treat pre-seek timestamps as not started: don't emit negative progress
+      // and don't trigger the end-boundary stop until the seek has landed
+      if (this.seekPending || this.audio.seeking || now < this.activeStart - 0.05) {
+        this.rafId = requestAnimationFrame(tick);
+        return;
+      }
+      if (now < this.activeStart) {
+        this.emit("progress", {
+          currentTime: this.activeStart,
+          start: this.activeStart,
+          end: this.activeEnd,
+          ratio: 0
+        });
+        this.rafId = requestAnimationFrame(tick);
+        return;
+      }
       this.emit("progress", {
         currentTime: now,
         start: this.activeStart,
